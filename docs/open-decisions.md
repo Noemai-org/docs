@@ -1720,7 +1720,7 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A777 to A783 (interim, in `DEC-2026-11-28-architect-rulings-a777-a783`; counts when that record merges). AGENT-02 structure.
 - **Missing decision:** A778: EL picks interim bench values equal to the nearest existing setting of the same kind (reads 1000 ms, calls 5000 ms, size bounds from the A658 pattern) and flags them OPEN. Whether they are adopted beyond the bench is not decided. The explainer holds no signing identity; if the design needs a key, EL stops and lists it.
 - **Why it matters:** They bound the explainer's reads and calls (AGENT-16); too short fails a slow read, too long holds the case. Explanation output is never imported by decision, grant or verdict code (SoT §51).
-- **Proposed smallest safe default:** The interim values above, in the bench only; nothing is adopted as a default in code.
+- **Proposed smallest safe default:** The interim values above, in the bench Compose file only, like the others; none is a default in code. **The size bounds have no number in this entry (AGENT-16, REQ-AGT-005: agents never set a bound).** EL's PR proposes them, citing the nearest existing setting of the same kind for reference only (the bench's `NOEMA_EVENTS_MAX_EVENT_BYTES` is 65536), and a Founder confirms each before merge (SR's finding 3 on docs#254).
 - **Evidence that would invalidate the default:** A bench run where an interim value turns a normal explanation into a failure.
 - **Owner:** EL (the values and the key question); Architect (adoption).
 - **Source:** ruling A778; A658; AGENT-16; SoT §51.
