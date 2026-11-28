@@ -1693,3 +1693,35 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Owner:** C2 (the branch's owner).
 - **Source:** the Architect's instruction of 28 Nov 2026; AGENTS §11.
 
+### OD-P-141: A core-side masked display name for the Labeller (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A777 to A783 (interim, in `DEC-2026-11-28-architect-rulings-a777-a783`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A778 D1: the Labeller shows the recipient by ordinal ("recipient 2") for now; a core-side masked display name comes after G1. How the name is produced and masked is not decided.
+- **Why it matters:** A recipient name is customer data; a display name shown without masking would breach AGENT-13, and one resolved in the UI would put logic in the client.
+- **Proposed smallest safe default:** Ordinals only until after G1; a pack PR changes the template once.
+- **Evidence that would invalidate the default:** A journey where "recipient 2" leaves the customer unable to tell recipients apart.
+- **Owner:** Architect; EL (the core side); FE (display only).
+- **Source:** ruling A778 D1; AGENT-13.
+
+
+### OD-P-142: The expected direction on the Candidates request (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A777 to A783 (interim, in `DEC-2026-11-28-architect-rulings-a777-a783`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A778 D2: add an optional expected direction to the Candidates request, read from the node's pack data. Additive in v1; both Founders approve. The member's exact name and shape are not stated.
+- **Why it matters:** The Candidates request is a contract (AGENT-15); a wrong member shape would force a later version bump, and the direction steers what the classifier is asked.
+- **Proposed smallest safe default:** The design above; the member is optional, so an absent direction changes nothing; EL states the shape in the contract PR.
+- **Evidence that would invalidate the default:** A node whose direction cannot be read from pack data, or a request refused for the new member.
+- **Owner:** Architect; EL (the request); both Founders (the contract PR).
+- **Source:** ruling A778 D2; AGENT-15; REQ-INP-004.
+
+
+### OD-P-143: The explainer's interim bench settings (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A777 to A783 (interim, in `DEC-2026-11-28-architect-rulings-a777-a783`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A778: EL picks interim bench values equal to the nearest existing setting of the same kind (reads 1000 ms, calls 5000 ms, size bounds from the A658 pattern) and flags them OPEN. Whether they are adopted beyond the bench is not decided. The explainer holds no signing identity; if the design needs a key, EL stops and lists it.
+- **Why it matters:** They bound the explainer's reads and calls (AGENT-16); too short fails a slow read, too long holds the case. Explanation output is never imported by decision, grant or verdict code (SoT §51).
+- **Proposed smallest safe default:** The interim values above, in the bench Compose file only, like the others; none is a default in code. **The size bounds have no number in this entry (AGENT-16, REQ-AGT-005: agents never set a bound).** EL's PR proposes them, citing the nearest existing setting of the same kind for reference only (the bench's `NOEMA_EVENTS_MAX_EVENT_BYTES` is 65536), and a Founder confirms each before merge (SR's finding 3 on docs#254).
+- **Evidence that would invalidate the default:** A bench run where an interim value turns a normal explanation into a failure.
+- **Owner:** EL (the values and the key question); Architect (adoption).
+- **Source:** ruling A778; A658; AGENT-16; SoT §51.
+
