@@ -1725,3 +1725,57 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Owner:** EL (the values and the key question); Architect (adoption).
 - **Source:** ruling A778; A658; AGENT-16; SoT §51.
 
+### OD-P-144: The `core-explainer` Record emitter (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A784 to A793 (interim, in `DEC-2026-11-29-architect-rulings-a784-a793`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A787: a new emitter `core-explainer`, provisioned like `core-evidence` (A536 two-holder design, MAX_ACTIVE 2). EL adds it to `chain/actors.json`; IL provisions the key and login from EL's names; both Founders approve in one pass. The names are EL's to state.
+- **Why it matters:** The explainer must record before it renders; an emitter without its own identity would write to the Record under another power's name (BD-05, AGENT-22).
+- **Proposed smallest safe default:** The design above; the explainer holds no signing identity of its own beyond this emitter, and renders nothing without recording first; the key and login live only in the two holders.
+- **Evidence that would invalidate the default:** A design in which the explainer needs a key or a credential outside the two-holder pattern; EL stops and lists it.
+- **Owner:** EL (the names); IL (the key and login); both Founders (one approval pass).
+- **Source:** ruling A787; A536; A778; INV-29; BD-05.
+
+
+### OD-P-145: `question_text` on `clarification.v1` SLOT mode (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A784 to A793 (interim, in `DEC-2026-11-29-architect-rulings-a784-a793`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A792: `clarification.v1` SLOT mode gains an optional `question_text`, core-rendered and customer-safe, added in EL's #1069 (additive, both Founders). FE regenerates parsers and answers through the A786 route. The exact member shape is EL's to state in the pull request.
+- **Why it matters:** It is customer-facing text rendered by the core; unreviewed text would reach a customer, and text produced in the UI would put logic in the client (OD-P-138).
+- **Proposed smallest safe default:** The design above; the text comes only from the declared question key (A757, OD-P-138); an absent member changes nothing.
+- **Evidence that would invalidate the default:** A SLOT question whose text cannot be rendered from a declared key.
+- **Owner:** EL (the member); both Founders (the contract PR, AGENT-15); FE (display only).
+- **Source:** ruling A792; A757; A786; OD-P-138; AGENT-15.
+
+
+### OD-P-146: The `failovers` member of the compile response (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A784 to A793 (interim, in `DEC-2026-11-29-architect-rulings-a784-a793`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A790 (UND-08): the compile response gains an optional `failovers` member (additive, both Founders). Its shape, and what it may carry, are not stated.
+- **Why it matters:** The compile response is a contract (AGENT-15); a provider failover recorded in it must carry no provider credential or customer text (INV-29, AGENT-13).
+- **Proposed smallest safe default:** The member is optional; it carries ids and counts only (provider name, a failover count, a reason code); an absent member changes nothing.
+- **Evidence that would invalidate the default:** A failover whose reason cannot be given without a free-text provider message.
+- **Owner:** C2 or the UND-08 owner (the shape); both Founders (the contract PR).
+- **Source:** ruling A790; UND-08; AGENT-15; INV-29.
+
+
+### OD-P-147: The policy 3.2 document (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A784 to A793 (interim, in `DEC-2026-11-29-architect-rulings-a784-a793`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A791: C1 authors policy 3.2 as a SYNTHETIC bench-only document under `benchmark/policies/`, not in `packs/`. It differs from 3.1 by exactly the rule version the cases use; BO lists which.
+- **Why it matters:** A policy document in `packs/` would be real pack data (SoT §51); one that differs from 3.1 by more than the version would make the cases test something else (REQ-TST-006).
+- **Proposed smallest safe default:** The design above; labelled SYNTHETIC (AGENT-25); no other difference from 3.1; published only by the bench-only policy-publisher helper (A791, item 3).
+- **Evidence that would invalidate the default:** A case that needs a difference other than the rule version.
+- **Owner:** C1 (the document); BO (the list of differences); IL (the publisher helper).
+- **Source:** ruling A791; REQ-TST-006; AGENT-25; SoT §51.
+
+
+### OD-P-148: The advice map (RES-03) (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Architect's instruction from the rulings A784 to A793 (interim, in `DEC-2026-11-29-architect-rulings-a784-a793`; counts when that record merges). AGENT-02 structure.
+- **Missing decision:** A790 (RES-03): the advice map is an additive optional pack member. The wording of `advice_do_not` is the Founder's or a native speaker's, so it is not written by an agent.
+- **Why it matters:** The advice is customer-facing text; an agent-written wording would be unreviewed, and a pack member added without a contract change would break AGENT-15.
+- **Proposed smallest safe default:** An optional member; no wording is committed until the Founder or a named native speaker supplies it; an absent member changes nothing.
+- **Evidence that would invalidate the default:** A required locale for which no reviewed wording is available before G1.
+- **Owner:** Founder or a named native speaker (the wording); C2 (the pack member); both Founders (the contract PR).
+- **Source:** ruling A790; RES-03; AGENT-15; SoT §51.
+
