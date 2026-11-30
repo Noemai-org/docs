@@ -52,6 +52,21 @@ Order: EL builds the contract PR first, then the migration, then the route under
 - `NOEMA_OPS_WRITE_TIMEOUT_MS` is 5000 and `NOEMA_OPS_MAX_CERT_VALIDITY_HOURS` is 24 in the bench compose.
 - The helper's login being a member of `trust_rw` is accepted as the bench-only interim, with SR's conditions. DEBT-63 stays open until the migration for a narrower login exists.
 
+**SR's conditions for the interim (SR's finding 1 on docs#258; listed here so a later reader can see what the interim requires):**
+
+| # | Condition |
+|---|---|
+| 1 | The login is `LOGIN` only, with no superuser, `BYPASSRLS`, `CREATEROLE` or `CREATEDB`. |
+| 2 | It is a member of `trust_rw` and nothing else. |
+| 3 | The helper exists only in the bench profile, and the compose file refuses to start it in any other profile. |
+| 4 | The DSN is read from a file mount, never from an environment variable or the image. |
+| 5 | The core-trust key is mounted read-only into the helper and nowhere else. |
+| 6 | netcheck asserts `ONLY_IN` for the helper's network. |
+| 7 | The helper's allowlist is exactly `fin.pol@3.2` and is pinned by hash (A805). |
+| 8 | One publish per run id. |
+
+`trust_rw` is wider than "publish a policy": a bug or an SSRF in the helper reaches every table `trust_rw` can write, and the hash-pinned allowlist is an application control, not a database control. So DEBT-63 carries an owner and a date (SR's finding 2; see the debt row).
+
 ### A805. Pack file for `fin.pol@3.2`
 
 C1's #1109 authors it. IL reads the exact file name and pinned hash from #1109's branch and uses them. The helper's allowlist is exactly `fin.pol@3.2`.
@@ -78,6 +93,7 @@ C1's #1109 authors it. IL reads the exact file name and pinned hash from #1109's
 | **DEBT-63** | Reworded per A804: the helper's login may be a member of `trust_rw` as the bench-only interim, with SR's conditions; the entry stays open until the migration for a narrower login exists. |
 | **A803 item 1** | The members are required with no code default, so they are the pack's data; the exact member names are C1's to state in the contract PR. Not added to `open-decisions.md`: the values are ruled. |
 | **A802 and A801** | The migration in item 2 is a Tier 1 migration; Voice's independent read is the A801 exception for "those migrations only" (the ones listed in the records of 28 and 29 Nov and this one's A802 item 2). |
+| **SR's findings 3 and 4 on docs#258** | Finding 3 is a condition on EL's route PR, not on this record: the reader checks the actor prefix `admin:` and the `freeze_event_id` the decision names, rejects a freeze-cleared event from `admin` with no matching decision, and the SECURITY DEFINER function returns only outcome and correlation, sets a fixed `search_path` and revokes `PUBLIC` execute. Finding 4: the Voice exception stays worded "those migrations only". |
 | **A805 to A807** | Other owners' work; recorded as ruled. |
 | **EXE-04, BEN-06 to BEN-09** | Already Done in `tasks.csv` on `main`; no change. |
 | **Next free ruling** | **A808** |
