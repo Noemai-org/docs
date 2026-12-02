@@ -51,7 +51,7 @@ No money movement. Prohibited capabilities have no adapter and no callable path 
 
 ### A821. Dual-provider agreement
 
-Dual-provider agreement is a benchmark experiment only. It is not a product behaviour, a gate or a default, and no decision in the core depends on it (INV-01).
+Dual-provider agreement is a benchmark experiment only. It is not a product behaviour, a gate or a default, and no decision in the core depends on it (INV-01). No task is created for it.
 
 ### A822. Wordings that are not used
 
@@ -86,5 +86,6 @@ A model company cannot verify its own agents; Noema's independence from every mo
 | **The PERD change** | N1 names the "PERD invariants map" (PERD §45.2). That is a new PERD version plus a decision record, after the SoT version is published; it is not drafted here. |
 | **A finding for N8** | The anchoring is **not shown to be running**: the weekly `anchor-aws` check on the real AWS test bucket has failed on 23 and 30 Nov 2026 with every `ANCHOR_*` setting empty ("unknown, not pass"). N8's "confirm the anchoring (D18 to D19) is built and running" therefore starts with restoring those six values in the `anchor-store` Environment, which only a Founder can do. Recorded in OD-P-155. |
 | **N6 and the thresholds** | Thresholds are Founder data (AGENT-16); none is stated here or in OD-P-153. |
+| **SR's condition 1 on docs#262: the third sentence** | **Offered to the Founders; the hashed block is unchanged.** SR's point: "independence from every model vendor is what makes its verdict trustworthy" makes independence the cause, while the SoT's basis for the verdict is INV-01 (no model in Trust, Execution or the Outcome verdict), the Record and the benchmark. A variant for the Founders to choose: *"A model company cannot verify its own agents; Noema's independence from every model vendor is a condition of its verdict being trustworthy, and the verdict itself rests on deterministic checks and the Record (INV-01)."* Also: "agent" has no entry in the SoT glossary (Appendix A), and "Noema never builds an agent" uses it; the Founders decide whether Appendix A gains a definition in v1.12 (the model service compiles intents and the Planner builds plans, neither of which is an agent in the sense of §25.4). If they edit the sentence, the hash in both files changes in a new record. |
 | **A821** | Recorded as a benchmark-only experiment; no task is created for it. |
 | **Next free ruling** | **A823** |
