@@ -4,7 +4,7 @@
 
 **The trusted execution layer for consequential action in the agentic era**
 
-Version 1.11 · 7 November 2026 · Status: canonical
+Version 1.12 · 2 December 2026 · Status: canonical
 
 ---
 
@@ -1183,12 +1183,15 @@ Incumbents can copy a feature. They can also decide to attack the category. Our 
 - We do not compete on agent feature count. We do not build a workflow recorder, browser agent, connector catalogue or marketplace. We integrate where existing tools are good enough.
 - We benchmark real alternatives, assume any visible feature can be copied, and never claim a large edge before the evidence exists.
 
-### 25.5 Positioning statements [DECISION — DEC-2026-10-31-proof-depth-and-completeness D27]
+### 25.5 Positioning statements [DECISION — DEC-2026-10-31-proof-depth-and-completeness D27; DEC-2026-12-02-founder-adoption-n1-n14 A819; DEC-2026-12-02-sot-v1.12-publication A823, A824]
 
 1. **Noema consumes enterprise identity and access management and never replaces it.** The IdP, directory, cloud IAM and secrets stores stay the enterprise's; Noema reads their decisions as evidence (§14 Authority Engine).
 2. **Noema's own policy is typed, versioned data evaluated in Noema's deterministic code.** OPA, Cedar and Zanzibar-style systems are consumed as evidence at decision time, captured with source and freshness, so every decision replays exactly.
 3. **Where permission-based safety stops, Noema starts.** The leading agent platforms treat action safety as an API-permission problem: if the API allows it, it is safe. That holds for one call. It breaks on stale and contradictory state, duplicate effects under timeouts, delegated sessions acting at machine speed, writes that report success and did not happen, and the need to prove all of it afterwards. That is Noema's ground.
 4. **Task benchmarks measure whether an agent can complete the task; Noema's benchmark measures whether it is safe to let it.**
+5. No consequential action on the authority of a model, an agent's account access, or an unverified success. Where authority, state or outcome cannot be established, refuse, contain or escalate.
+6. Noema never builds an agent and is never owned by a model vendor.
+7. A model company cannot verify its own agents; Noema's independence from every model vendor is a condition of its verdict being trustworthy, and the verdict itself rests on deterministic checks and the Record (INV-01).
 
 ## 26. Why enterprises should not build this themselves
 
@@ -2777,6 +2780,7 @@ We are not betting on today's interface or today's model. We are betting that tr
 | **Consequence gap** | The distance between a system understanding what someone wants and an enterprise being willing to let that system make it real. |
 | **Consequence contract** | For one type of intent: what must be known, what must be true to allow it, which actions achieve it, what "done" means and how it is proven. Held as data in Vertical Packs. |
 | **Verified outcome** | An outcome that was allowed for recorded reasons, executed without duplication against the right target, independently confirmed against reality, and recorded. Noema's unit of value. |
+| **Agent** | A software actor, usually model-driven, that chooses actions and takes them, or proposes them, on behalf of a principal. Noema's Understanding compiles an intent and its Planner builds a plan deterministically; neither holds authority or credentials to act, so neither is an agent in this sense. Noema never builds an agent (§25.5). |
 | **Understanding** | The power that interprets intent into an Intent Object. May use models. Cannot act. |
 | **Trust** | The power that decides whether a specific action on a specific target should become real now. Deterministic. Cannot execute. |
 | **WAIT** (Trust) | Nothing may be done yet because a bounded, known condition must first change (for example, a source asked us to retry after N seconds within budget, or an AT_ADMISSION rule defers action until a clock threshold); re-evaluated by a durable timer. |
@@ -2941,6 +2945,7 @@ All checked between 21 September and 2 October 2026. Forecasts are the publisher
 
 | Version | Date | Change |
 |---|---|---|
+| 1.12 | 2 Dec 2026 | **The doctrine of N1 and a definition of "agent" (DEC-2026-12-02-founder-adoption-n1-n14, A819; DEC-2026-12-02-sot-v1.12-publication, A823 and A824).** Why: the Founders adopted the consolidated list N1 to N14 after review of the field's practice, and N1 is the one item that is a statement of position, so it belongs in the SoT. What changed: §25.5 gains items 5 to 7: no consequential action on the authority of a model, an agent's account access or an unverified success, and refuse, contain or escalate where authority, state or outcome cannot be established; Noema never builds an agent and is never owned by a model vendor; a model company cannot verify its own agents, and Noema's independence from every model vendor is a condition of its verdict being trustworthy while the verdict itself rests on deterministic checks and the Record (INV-01). Appendix A gains the term Agent. Nothing else in the SoT changes. BD-08 is unchanged (A820). The PERD invariants map follows in a new PERD version. |
 | 1.11 | 7 Nov 2026 | **Safety gates and signing keys (ruling A27 of DEC-2026-11-07-architect-rulings; DEC-2026-11-07-sot-perd-edit).** Why: the Architect asked for the signing-key decision and the benchmark arm labels to be carried in the SoT, and for two more safety gates. What changed: §38.3 gains two gates, credential leakage and cross-tenant exposure, so there are 13, and gate 1 names a claim (not only a write) attributed to the wrong transaction (Founders, 8 Nov 2026); §38.5 names the arm labels the benchmark suite uses; §47.4 states the per-identity Ed25519 keys and the in-database verification (the key policy of DEC-2026-11-01, approved by ruling A2 on its condition). The synthetic IdP session-token contract (DEC-2026-11-05 D7) is written in the PERD (REQ-SEC-001), because the SoT names no claim, role or issuer. Nothing else changes. Companion changes: PERD v1.21, plan v1.12 (which carries the thirteen gates) and decision records. |
 | 1.10 | 31 Oct 2026 | **Proof depth and completeness (DEC-2026-10-31-proof-depth-and-completeness).** Why: the founders' review of the architecture, tests and strategy pulled core capabilities into the POC and wrote down positions that were only implicit. What changed: §16 (signed Mode 2 proposals with delegation chains); §25.5 new (positioning statements); §35.1 (Context Fabric in the POC; compensation for non-monetary capabilities; authenticated Record writers and external anchoring); §38.8 (publication rules); §41.2 (post-POC product roadmap); §46 OD-06 (amended). No ID is added, renamed or removed. |
 | 1.9 | 18 Oct 2026 | **Two examples corrected (DEC-2026-10-18-con01-gap-closure).** Why: building the contract schemas (CON-01) showed that two SoT examples disagreed with the adopted PERD and the committed golden vectors. What changed: §43.3 shows the idempotency key as `idk_v1_` plus the 64 lower-case hex characters of the SHA-256, the form PERD §27.2 defines and `contracts/fixtures/golden_vectors.json` computes (the example read `idk_v1_sha256:…`); §43.6 shows the Record event ID with the `recev` prefix of PERD §32.3 (the example read `rec_1001`, whose prefix `rec` identifies a state-reconciliation result). No requirement, invariant, gate or decision changes. |
