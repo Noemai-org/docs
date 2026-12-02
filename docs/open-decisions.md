@@ -1798,6 +1798,13 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Evidence that would invalidate the default:** A channel an agent can drive that cannot be excluded by the pack, or a policy that needs a freshness the approver's identity provider cannot give.
 - **Owner:** Architect; C1; both Founders (the contract and the pack data).
 - **Source:** A819 N2; REQ-TRU-009; INV-25; AGENT-16.
+- **Design (C1, 2 Dec 2026: a proposal for the Architect and both Founders; it decides nothing, and nothing is built before G1's critical PRs merge).**
+  - **The rule.** The pack's policy says, per rule, which confirmations need `STRONG` approval evidence (a pack data member next to `approver_requirement`; the threshold is the pack's, never in code, AGENT-16). For a `STRONG` confirmation Trust accepts an ACCEPT only if all of these hold, each read from the verified session and the pack and never from the request body (INV-12): the channel is in the pack's list of approval channels, every entry of which is declared `agent_drivable: false` (an allow-list: an unlisted channel is not an approval, fail closed); the method is one the pack lists; the authentication is no older than the pack's maximum age, measured with the clock interface when the ACCEPT arrives; and the approver is not the requester (the existing MAKER_CHECKER). Whether a channel can be driven by an agent is a declaration of the pack, which the Founders own; the core cannot infer it.
+  - **What is recorded and signed.** The confirmation event (`confirmation-event.v1`, which already has `channel` and `at`) gains optional `assurance` (method and authentication time; the N3 type), `binding_hash` (copied from the request) and `sig`: an HMAC with the Trust key over the canonical form of the request id, `binding_hash`, response, approver, channel, `assurance` and time. So an approval cannot be replayed on another action (the signature names `binding_hash`), cannot be used twice (the existing `confirmation_spend` single use), and cannot outlive its expiry.
+  - **Where `assurance` comes from.** The approval route stamps it from the verified session; the session needs the authentication time and method from the identity provider. If the provider gives neither, `STRONG` cannot be satisfied and the pack must not require it: that is the evidence that invalidates this design.
+  - **Refusal.** A failed check is a CONFIRMATION_REFUSED with an existing core reason (`NOT_AUTHORIZED`); no new reason code is proposed. For the Architect: does an evidence failure need its own code for the operator's view?
+  - **Tests.** The N13 cases that belong here: an agent self-approves through an open session (an unlisted channel, and an `actor_kind` of AGENT once N3 sets it); an old approval is replayed (single use, binding, expiry); a stale login (age above the pack's limit); a tampered `binding_hash` (signature fails); a request with no `assurance` where `STRONG` is needed. Record events asserted: CONFIRMATION_RECEIVED or CONFIRMATION_REFUSED with the evidence.
+  - **Needs.** CON-09 first (the `assurance` type), then TRU-15 (A825).
 
 
 ### OD-P-151: N3: delegation fields on the Session, Decision, Grant and Record events (OPEN, provisional)
@@ -1809,6 +1816,13 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Evidence that would invalidate the default:** A hashed or signed structure for which a new nullable member changes an existing golden or fixture.
 - **Owner:** C1 and C2; both Founders (the contract pass).
 - **Source:** A819 N3; AGENT-15; POC-FR-16; D29.
+- **Design (C1, 2 Dec 2026: a proposal; it decides nothing, and nothing is built before G1's critical PRs merge).**
+  - **"Nullable" means optional and absent.** A JSON `null` in a hashed or signed document changes its canonical form (JCS) and so every hash and signature; an omitted member changes none. So each field is an optional member that is left out until Mode 2 fills it, and no existing golden or fixture changes. This keeps the files at their current major versions (AGENT-15; the precedent is MISSING_SLOT, additive in place).
+  - **The three types.** `actor_kind`: a closed enum (`HUMAN`, `SERVICE`, `AGENT`, proposed) in `enums.v1`; the docs state registry gets the values in the same pass. `delegation_ref`: an opaque id `dlg_<ULID>` (a new `common.v1` id, no resolution logic until Mode 2). `assurance`: a closed object with `method` (a pattern-checked id) and `authenticated_at` (a Timestamp); N2 is its first user.
+  - **Carriers.** Session (the Go `understanding.Session`, and the sealed `principal` of the Intent Object where the identity is recorded); `decision-record.v1`; `decision-grant.v1` (a signed, single-use document: the members join the signed body only when present); and the Record events, as payload members of the events that matter (a decision, a grant, a confirmation, a kill switch change), not as new envelope members, so that no event's `body` hash changes. For the Architect: the payload placement is the proposal; the envelope would touch every event.
+  - **Behaviour.** None. Until Mode 2 (POC-FR-16) nothing sets `actor_kind` or `delegation_ref`; `assurance` is set by N2's route only. The one rule that reads `actor_kind` is N2's refusal of an AGENT approver, and it treats any value other than `HUMAN` as not an approver once the value exists; with the member absent it relies on the channel list.
+  - **What would invalidate it.** A document whose current golden or fixture breaks when an optional member is declared (the contract pass runs every golden and fixture first).
+  - **Tests.** Every existing valid fixture still validates; a document with each member present validates and round-trips through Go, Pydantic and TypeScript; a signed grant with the members absent verifies byte for byte as before.
 
 
 ### OD-P-152: N5: scope of the emergency brake (OPEN, provisional)
@@ -1820,6 +1834,14 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Evidence that would invalidate the default:** A write whose fence cannot be shown in a test with a FaultPlan delay.
 - **Owner:** Architect; C1 (engine); EL (route, EXE-06).
 - **Source:** A819 N5; REQ-EXE-008; REQ-OPS-002; INV-03; INV-07.
+- **Design (C1, 2 Dec 2026: a proposal; it decides nothing, and nothing is built before G1's critical PRs merge).**
+  - **Scope and storage.** Today the switch is one flag on the tenant (migration 0042, `kill_switch_apply_t`, the events KILL_SWITCH_CHANGED, _CLEARED and _CLEAR_REFUSED). A forward-only migration adds a per-scope table `(tenant_id, scope_kind, scope_key, engaged_at, engaged_by, ...)` with `scope_kind` in `TENANT`, `CAPABILITY`, `PRINCIPAL`; the tenant flag stays and is the `TENANT` scope. The key of a `PRINCIPAL` scope is the verified principal id (INV-12); it becomes "agent" when N3 sets `actor_kind`. Tier 1 migration: Voice reads it (A801).
+  - **Engaging, in one transaction, Record first.** (1) Append KILL_SWITCH_CHANGED naming the scope, the engager and the reason. (2) Void every open grant in scope (the existing GRANT_VOIDED path). (3) Cancel queued work in scope: outbox rows not yet picked up are marked cancelled by the brake and never dispatched. (4) Refuse new grants in scope at T15.
+  - **Fencing the in-flight.** The check is made inside the spend transaction (the ledger spend), so a grant cannot be spent after the engage commits. A write already dispatched is not recalled: its receipt is left to the Outcome verifier, which re-reads the target and records a verdict (OUTCOME_UNKNOWN until it does); nothing is re-dispatched (AGENT-07, AGENT-08). That is the "reconcile": every in-flight receipt in scope gets a verdict, and the Record shows which.
+  - **The sentence the documentation carries.** "The brake stops future work; it does not undo a change already committed in the enterprise system."
+  - **Clearing.** Only an operator, through the A799 and A802 route (`admin` writes the event); the engine never clears.
+  - **Tests.** A FaultPlan delay between the spend and the dispatch with the brake engaged inside it (the dispatch is refused or the write ends UNKNOWN and is verified, never re-sent); a scoped brake stops only its scope; open grants are voided; queued work is cancelled; another tenant is untouched (row-level security); N13: the agent keeps acting after the brake is refused.
+  - **Needs.** EXE-06 (the route, merged), then EXE-12 (EL and C1, A825).
 
 
 ### OD-P-153: N6: tripwire rules that engage the kill switch (OPEN, provisional)
@@ -1831,6 +1853,13 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Evidence that would invalidate the default:** A trigger whose signal the core cannot read without a model (INV-01).
 - **Owner:** Founders (the thresholds); Architect; C1 (rules), EL (route).
 - **Source:** A819 N6; AGENT-16; REQ-AGT-005; INV-01.
+- **Design (C1, 2 Dec 2026: a proposal; it decides nothing, states no threshold, and nothing is built before G1's critical PRs merge).**
+  - **Where the rules live.** An optional list `tripwires` in the pack's trust-limits document (additive on `trust-limits.v3`; absent means no tripwire, so no code default). A rule: `rule_id`, `signal`, `window_seconds`, `threshold` and `scope`. `signal` is a closed list: `CHAIN_VERIFICATION_FAILED`, `UNKNOWN_VERDICT_RATE`, `INJECTION_REJECTIONS`, `STALE_VERSION_REJECTIONS`, `TENANT_VELOCITY`. `threshold` and `window_seconds` are Founder data (AGENT-16): the document states none here, and packcheck refuses a rule without them. `scope` is the N5 scope the rule engages.
+  - **Reading the signals, with no model (INV-01).** Counts come from the Record and Postgres by event type and window, through the tenant's own login: the chain failure from the verifier (REC-05) that already halts and alerts; the others from the verdict, gate-rejection and receipt events. A pure rule evaluator (`execution/tripwire`) takes counts and rules and answers which rule fires; a small caller reads the counts and engages N5. Postgres is the authority and Temporal only schedules (INV-30).
+  - **The attacker's lever (SR on docs#262).** A rule counts only events of verified sessions; its scope is no wider than its signal can justify, so `INJECTION_REJECTIONS` and `STALE_VERSION_REJECTIONS` may engage only a `CAPABILITY` or `PRINCIPAL` scope, and only `CHAIN_VERIFICATION_FAILED` (no threshold) and, if the Founders rule so, `TENANT_VELOCITY` may engage `TENANT`. packcheck enforces the pairing. Clearing is an operator's through the A799 and A802 route.
+  - **The Record.** Each firing is a SECURITY_EVENT (`TRIPWIRE_ENGAGED`) naming the rule and the window's count, then the N5 KILL_SWITCH_CHANGED it caused.
+  - **Tests.** A rule fires at its threshold and not below; a count from an unverified session does not move it; a wide scope on a narrow signal is refused by packcheck; a chain failure engages with no threshold; the same events replayed twice engage once.
+  - **Needs.** EXE-12 (N5), then EXE-13 (A825). The Founders supply every number.
 
 
 ### OD-P-154: N7: replay against a pinned or a candidate policy (OPEN, provisional)
@@ -1898,3 +1927,21 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Owner:** Architect; C1; Founders (authorisation).
 - **Source:** A819 N12; INV-12; AGENT-13; REQ-AUD-004.
 
+### OD-P-160: N2, N3, N5, N6: the contract plan, in one pass (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · written by C1 at the Architect's order (A819: "write the design ... as OPEN entries and a contract plan; implement after G1's critical PRs merge"). AGENT-02 structure.
+- **Missing decision:** the order, the carriers and the versioning of the additive contract changes that N2, N3, N5 and N6 need. Every change is additive (A819) and needs both Founders (AGENT-15).
+- **Why it matters:** N2 needs N3's `assurance` type; N6 needs N5's scope; two contract passes that disagree on a shared type, or one that changes a golden, cost a week (the MISSING_SLOT incident of 1 Dec 2026: the contract and the docs registry must move in the same pass).
+- **Proposed smallest safe default (the plan):**
+
+| Order | Task | Contract change (all optional members or new `$defs`; nothing becomes required) | Golden or fixture impact | Registry and consumers |
+|---|---|---|---|---|
+| 1 | CON-09 (N3) | `enums.v1`: `ActorKind` (`HUMAN`, `SERVICE`, `AGENT`). `common.v1`: `DelegationId` (`dlg_<ULID>`), `Assurance` (`method`, `authenticated_at`). Optional `actor_kind`, `delegation_ref` and `assurance` on `decision-record.v1`, `decision-grant.v1`, and the payloads of the decision, grant, confirmation and kill switch Record events; on the Session in the Go identity type and the Intent Object's sealed `principal` | none: members absent are not in the canonical form; one valid fixture per member and a signed-grant-without-members test | Docs state registry: `ActorKind` values in the same pass. Go, Pydantic and TypeScript regenerated |
+| 2 | TRU-15 (N2) | `confirmation-event.v1`: optional `assurance`, `binding_hash`, `sig`. `pack.v1` (policy rule): optional `approval_evidence` (`STANDARD` or `STRONG`); the pack's list of approval channels (each `agent_drivable: false`), methods and maximum age, as pack data with no code default | none for existing events; new fixtures | packcheck: a `STRONG` rule needs a non-empty channel list and an age; the Founders give the values |
+| 3 | EXE-12 (N5) | The kill switch event payloads gain optional `scope_kind` and `scope_key`; the operator route's request body gains the scope. A forward-only migration for the scope table (not a contract; Tier 1, Voice reads) | none: a missing scope reads as `TENANT` | Docs registry: `scope_kind` values |
+| 4 | EXE-13 (N6) | `trust-limits.v3`: optional `tripwires` (closed rule object; `signal` and `scope` enums). `SECURITY_EVENT` gains the subtype `TRIPWIRE_ENGAGED` | none: absent means no tripwire | packcheck: signal and scope pairing, thresholds present; the Founders give every number |
+
+- **Gate.** None of this is implemented until G1's critical PRs merge (A819). Steps 1 and 2 are the contract passes both Founders approve; step 1 goes first (A825: TRU-15 needs CON-09).
+- **Evidence that would invalidate the default:** a golden or a signed fixture that changes when an optional member is declared; an identity provider that gives no authentication time (N2 then cannot be `STRONG`); a Record consumer that rejects a payload member it does not know.
+- **Owner:** Architect; C1 and C2 (CON-09); EL (EXE-12 route); both Founders (the contract and the pack data).
+- **Source:** A819 N2, N3, N5, N6; A825; AGENT-15; AGENT-16; OD-P-150 to OD-P-153.
