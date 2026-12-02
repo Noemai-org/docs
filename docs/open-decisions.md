@@ -1789,3 +1789,112 @@ Each entry follows the AGENT-02 structure. "Proposed default" is the smallest sa
 - **Owner:** Architect; EL (the route); C1 (the Trust side); both Founders (the contract).
 - **Source:** ruling A794; SR's finding 2 on docs#256; INV-12; INV-20.
 
+### OD-P-150: N2: the approval channel an agent cannot drive (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N2 (TRU-15): above a threshold the pack's policy sets, approval comes through a channel an agent cannot drive, after a fresh login, showing the exact action; the confirmation records the method, freshness and channel and is signed over `binding_hash`. Which channels count, what "fresh" means, and the event members that carry the method, freshness and channel are not decided.
+- **Why it matters:** A confirmation an agent can complete through an open session is a self-approval (the N13 case); a wrong freshness rule either blocks real approvers or admits a stale login (INV-25).
+- **Proposed smallest safe default:** The member names are C1's to state in the contract PR (additive, both Founders); the channel list and the freshness limit are pack data, set by the Founders (AGENT-16), with no default in code; the rule extends TRU-07 and MAKER_CHECKER.
+- **Evidence that would invalidate the default:** A channel an agent can drive that cannot be excluded by the pack, or a policy that needs a freshness the approver's identity provider cannot give.
+- **Owner:** Architect; C1; both Founders (the contract and the pack data).
+- **Source:** A819 N2; REQ-TRU-009; INV-25; AGENT-16.
+
+
+### OD-P-151: N3: delegation fields on the Session, Decision, Grant and Record events (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N3 (CON-09): nullable `actor_kind`, `delegation_ref` and `assurance` on Session, Decision, Grant and the Record events, so Mode 2 (D29) fills them later. Their value lists, their shape and the events that carry them are not decided.
+- **Why it matters:** Adding a field later to a signed or hashed record changes its canonical form; adding it now as nullable keeps Mode 2 from forcing a major version (AGENT-15). Mode 2 itself is not built in the POC (POC-FR-16).
+- **Proposed smallest safe default:** Additive and nullable on every one of the four; no value set and no behaviour attached until Mode 2; the contract PR states the shapes and both Founders approve it; the docs state registry carries any new enum value in the same pass.
+- **Evidence that would invalidate the default:** A hashed or signed structure for which a new nullable member changes an existing golden or fixture.
+- **Owner:** C1 and C2; both Founders (the contract pass).
+- **Source:** A819 N3; AGENT-15; POC-FR-16; D29.
+
+
+### OD-P-152: N5: scope of the emergency brake (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N5 (EXE-12): extend the tenant kill switch to scoped (per capability or agent), void open grants on engage, cancel queued work, fence in-flight work and reconcile it, and document that it stops future work, not a committed external change. What a scope is keyed by, how an in-flight write is fenced, and what "reconcile" records are not decided.
+- **Why it matters:** A brake that cannot say what it stops, or that is read as undoing a committed change, is a false assurance; an in-flight write that is not fenced can land after the brake (INV-03, INV-07).
+- **Proposed smallest safe default:** Scope keys are capability and agent identity from the verified session (INV-12); engaging voids open grants (STATE_CHANGED), refuses new grants, cancels queued work and marks in-flight writes OUTCOME_UNKNOWN for verification, never re-dispatching (AGENT-07, AGENT-08); the documentation states the limit in one sentence; the Record names the scope and the operator.
+- **Evidence that would invalidate the default:** A write whose fence cannot be shown in a test with a FaultPlan delay.
+- **Owner:** Architect; C1 (engine); EL (route, EXE-06).
+- **Source:** A819 N5; REQ-EXE-008; REQ-OPS-002; INV-03; INV-07.
+
+
+### OD-P-153: N6: tripwire rules that engage the kill switch (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N6 (EXE-13): pack-data rules that auto-engage the kill switch on a chain-verification failure, a spike in UNKNOWN verdicts, an injection surge, repeated stale-version rejections, or tenant-wide velocity; an operator clears it. The rule shape and the thresholds are not decided; thresholds are Founder data (AGENT-16), so **this entry states none**.
+- **Why it matters:** A tripwire that fires too easily stops real work; one that never fires is no brake. Agents never set a safety threshold (REQ-AGT-005).
+- **Proposed smallest safe default:** Rules are pack data with no code default; absent rules mean no auto-engage; a chain-verification failure is the one trigger that needs no threshold; only an operator clears (the N5 route, A799); each firing is a Record event naming the rule.
+- **Evidence that would invalidate the default:** A trigger whose signal the core cannot read without a model (INV-01).
+- **Owner:** Founders (the thresholds); Architect; C1 (rules), EL (route).
+- **Source:** A819 N6; AGENT-16; REQ-AGT-005; INV-01.
+
+
+### OD-P-154: N7: replay against a pinned or a candidate policy (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N7 (REC-11): replay one past decision against its pinned policy version, and replay a set of recorded decisions against a candidate policy. Whether the tool is read-only, where it runs, and how a candidate policy is loaded without being published are not decided.
+- **Why it matters:** Replay is useful only if it cannot change anything: a replay that writes, or that publishes the candidate, is a way around the policy-publish gate (INV-03, INV-17).
+- **Proposed smallest safe default:** A read-only tool over the Record and sealed snapshots (INV-21); the candidate policy is a file or document id the tool loads in memory, never published; its output is a report, never a Decision Record; bench and demo profiles first.
+- **Evidence that would invalidate the default:** A decision whose inputs the sealed snapshot does not hold.
+- **Owner:** Architect; C1.
+- **Source:** A819 N7; INV-21; INV-03; REQ-AUD-007.
+
+
+### OD-P-155: N8: the offline verifiable Record, and the anchoring that must be running (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N8 (REC-12 and SEC-16): an exported bundle plus public keys that an auditor verifies without trusting our servers, including the anchor check; and "confirm the anchoring (D18 to D19) is built and running". The bundle format and the key distribution are not decided. **A finding of 2 Dec 2026:** the weekly `anchor-aws` check on the real AWS test bucket failed on 23 and 30 Nov 2026 because every `ANCHOR_*` setting was empty ("unknown, not pass"); the anchoring has not been shown to run since.
+- **Why it matters:** An offline verifier that cannot check the anchor proves less than it claims; an anchoring that has not been shown to run is an unknown, not a pass.
+- **Proposed smallest safe default:** SEC-16 first restores the six values in the `anchor-store` Environment (a Founder action) and reads one green run; REC-12 then builds the bundle with the anchor proof inside it; public keys are published with the bundle, never fetched from our servers.
+- **Evidence that would invalidate the default:** The anchor store's retention or key model changing the proof's shape.
+- **Owner:** Founders (the Environment's secrets); SR (SEC-16); C1 (REC-12).
+- **Source:** A819 N8; SEC-14; REQ-AUD-007; INV-30.
+
+
+### OD-P-156: N9: `control_refs` on policy rules (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N9 (PCK-06): optional `control_refs` on each rule, shown in reconstruction and export, as a tag and never a compliance claim (AGENTS §10). The reference format and which fields show it are not decided.
+- **Why it matters:** A control reference read as a compliance claim would breach AGENTS §10; the tag must say what it is.
+- **Proposed smallest safe default:** An optional list of opaque strings in the policy schema; shown verbatim with the label "reference, not a claim"; no validation against any external standard.
+- **Evidence that would invalidate the default:** A tag format that cannot be shown without implying certification.
+- **Owner:** C2; Architect.
+- **Source:** A819 N9; AGENTS §10; SoT §50.2.
+
+
+### OD-P-157: N10: causal record completeness and the verdict-to-lifecycle table (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N10 (REC-14): pre and post state shown together, the delegation, the policy rule and the evidence snapshot, plus one mapping table from outcome verdicts to the reviewers' lifecycle (no new state machine), with tests that UNKNOWN and CONTRADICTORY never become success. The table's lifecycle words and where it lives are not decided.
+- **Why it matters:** A second vocabulary for the same states is how UNKNOWN reads as success (INV-04, INV-07); the SoT's states stay the only ones (SoT §0.4).
+- **Proposed smallest safe default:** The table lives in the architecture doc as a derived page that adds no states and points to the SoT; the tests are the guard.
+- **Evidence that would invalidate the default:** A lifecycle word that has no single SoT state to map to.
+- **Owner:** Architect; C1.
+- **Source:** A819 N10; INV-04; INV-07; REQ-AUD-001.
+
+
+### OD-P-158: N11: version pinning and release attestation (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N11 (REL-03): every decision records provider, model, prompt and pack versions; a change cannot promote until the scorecard and replay pass, producing a signed attestation. Who signs, with which key, and what the attestation names are not decided.
+- **Why it matters:** A signed attestation with an unspecified key is a new key policy (SoT §38; keys are Founder-set); promotion without it must be refused.
+- **Proposed smallest safe default:** Record the versions in the existing Decision Record; the attestation is a signed manifest over the scorecard and replay results, signed with the key the SoT's key policy names, by a Founder-held step; no automatic promotion.
+- **Evidence that would invalidate the default:** A signing key the CI cannot be given without a new secret class.
+- **Owner:** Architect; Founders (the key); IL; C2.
+- **Source:** A819 N11; SoT §38; AGENT-16.
+
+
+### OD-P-159: N12: the incident disclosure bundle (OPEN, provisional)
+
+- **Status:** [OPEN] · NON-CANONICAL · opened by the Repo Steward at the Founders' instruction from the adoption list N1 to N14 (A819; `DEC-2026-12-02-founder-adoption-n1-n14`, counts when that record merges). AGENT-02 structure.
+- **Missing decision:** N12 (REC-15): one export of the affected Record range, the controls that failed, and the versions in force. Who may request it, how "controls that failed" is derived, and its redaction are not decided.
+- **Why it matters:** An export of a Record range is customer data leaving the system; it must be tenant-scoped, redacted and authorised (INV-12, AGENT-13).
+- **Proposed smallest safe default:** Built on N8's bundle; a Founder-authorised operator action; redaction through the existing redactor; the failed controls come from the Record's own events and the tripwire firings, never from free text.
+- **Evidence that would invalidate the default:** A range that spans tenants.
+- **Owner:** Architect; C1; Founders (authorisation).
+- **Source:** A819 N12; INV-12; AGENT-13; REQ-AUD-004.
+
