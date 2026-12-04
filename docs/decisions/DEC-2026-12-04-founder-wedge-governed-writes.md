@@ -1,11 +1,11 @@
-# DEC-2026-12-04 · Governed writes on one industry-agnostic engine (D1; A846 to A859)
+# DEC-2026-12-04 · Governed writes on one industry-agnostic engine (D1; A846 to A860)
 
 | | |
 |---|---|
-| **Status** | **Interim.** The Founder approved plan revision 3 on 4 Dec 2026 (22:20 WAT), every §15.2 recommendation included; the Architect ruled A846 to A858 the same day, and the Founder ordered A859 at 22:50 WAT; the Repo Steward commits them. It counts once a Founder who did not author this pull request approves, from a personal account, and merges it (A111, A638; AGENTS §2, item 3). Until it merges, the plan is Interim (A846). |
+| **Status** | **Interim.** The Founder approved plan revision 3 on 4 Dec 2026 (22:20 WAT), every §15.2 recommendation included; the Architect ruled A846 to A858 the same day, and the Founder ordered A859 at 22:50 WAT and A860 later the same night; the Repo Steward commits them. It counts once a Founder who did not author this pull request approves, from a personal account, and merges it (A111, A638; AGENTS §2, item 3). Until it merges, the plan is Interim (A846). |
 | **Date** | 4 December 2026 |
 | **Owner** | The Founders (the decisions and the merge); Principal Architect (the rulings) |
-| **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A859 (§2); SoT v1.13, binding subset only (§3). |
+| **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A860 (§2); SoT v1.13, binding subset only (§3). |
 | **Supersedes** | **Amends** DEC-2026-10-12 (Tushe is the write substrate; the Noema reference target is the dated fallback), DEC-2026-11-03 (the dates of §2, item A847) and SoT §15.4 (a conformance capability may execute in the CI profile only). **Supersedes** A819's "after G1's critical PRs" for the N-package order only where A849 says so. Otherwise nothing; per ruling in §2. |
 | **Amends** | The SoT, by v1.13 (§3). It edits no other SoT section, no PERD or plan file, and no `AGENTS.md`: those follow in D2, D3 and D6 (plan §11.1). |
 | **Authority order applied** | SoT → decision records → PERD → plan |
@@ -15,7 +15,7 @@
 - Status: Interim; counts on merge by a non-author Founder's personal approval (A111, A638)
 - Date: 4 December 2026
 - Owner: Founders; Principal Architect
-- Decides: the Founder's decisions of 4 Dec 2026; A846 to A859; SoT v1.13 (binding subset)
+- Decides: the Founder's decisions of 4 Dec 2026; A846 to A860; SoT v1.13 (binding subset)
 - Decision: §1 to §3
 - Rationale and evidence: the Founder's approval of plan revision 3 (4 Dec 2026, 22:20 WAT) and the Architect's rulings of the same day, relayed to the Steward; the audit of `noema@b6242999` and `docs@4e56d69` the plan cites (16 findings, N1 to N16)
 - Affected requirement IDs / SoT sections: BD-03, BD-06, BD-08; §15.4; §34.1 to §34.3; §35.5; §38.3; §40.2, §40.3; US-10; §45 (INV-14 amended; INV-31 to INV-38 added); Appendix B and D; INV-01, INV-03, INV-05, INV-12, INV-17, INV-22, INV-25, INV-27; AGENT-08, AGENT-13, AGENT-15, AGENT-16
@@ -103,6 +103,31 @@ Pack v2 and the capability code may be written and pushed on branches before the
 
 Effect on earlier rulings: A849's "until G1 passes, no pull request refactors" is now a merge rule, not a start rule. A858's bar on merging is met, because D1 has merged. A847's dates stand as deadlines.
 
+### A860. The demo is Tue 15 Dec at 14:00 WAT (Founder order, 4 Dec 2026, final; replaces every date of A847, A849 and A855 that it names)
+
+1. **The demo is Tue 15 Dec 2026 at 14:00 WAT.** This replaces the demo date of DEC-2026-11-03 (Sat 12 Dec) and of §2, A847, above (Wed 30 Dec). AGENTS §0 carries the new date.
+2. **The whole of plan revision 3 is built:** reverse, refund, hold, account update, N1 to N16, the approval packet, the guards, the `tel` conformance pack, the third-party agent run and the soak with N of at least 3,000. Nothing is cut or deferred, and the cut order of plan §10.1 is void.
+3. **A859 still applies:** everything starts now and runs in parallel. The deadlines are those of the table below.
+4. **G1 passes Mon 7 Dec.** Pull requests that must merge after G1 are READY by Sun 6 Dec and merge on Mon 7 Dec straight after G1 passes.
+5. **Code freeze Thu 10 Dec at 23:59 WAT.** After it, only the fixes plan §11 allows. The soak runs on frozen code on Fri 11 Dec.
+6. **Tushe** is asked to deliver by Wed 9 Dec. The Founder's alternative must be chosen by Wed 9 Dec at 12:00 WAT. The FD-6a fallback to the reference target triggers on Thu 10 Dec at 18:00 WAT.
+7. **Review capacity:** EL acts as the second Tier 1 reader (FD-17); the 30-minute Codex stand-in (A686) applies; SR reads each pull request once, as soon as its head is green.
+8. **The Steward commits A860 with A859 in D1;** this record is that commit (D1 had merged, so by its own pull request, AGENT-29).
+
+| Deadline (WAT) | Tasks |
+|---|---|
+| Sat 5 Dec | CON-10 parts 1 and 2, CON-11, CON-12, D1 open, D2, D3, D4 sent, D5, EVD-07, ENV-23, PCK-07 report-only |
+| Sun 6 Dec (READY; merges after G1) | EXE-17, TRU-16, EXE-16, OUT-07, TRU-19, REC-17, and EXE-14, EXE-15, BEN-38 |
+| Mon 7 Dec | G1, TRU-17, PCK-08, PCK-09, ENV-21, BEN-35 cases, VOI-19, EXP-07 |
+| Tue 8 Dec | OUT-06, REC-16, RCV-05, UI-07, PLT-10 and UND-19, BEN-35 drivers, BEN-37, TST-07, PCK-07 blocking |
+| Wed 9 Dec | GW1 at 18:00, BEN-39, GOV-35, the Founder's Tushe decision by 12:00 |
+| Thu 10 Dec | ENV-22 by 18:00 (FD-6a), soak dry run, freeze at 23:59 |
+| Fri 11 Dec | BEN-36 soak release run (N of at least 3,000), D6 sweep |
+| Sun 13 Dec | DEM-04 final script and rehearsal on the benchmarked engine; only freeze-permitted fixes |
+| Tue 15 Dec | Demo at 14:00 |
+
+Effect on earlier text: the dates of A847 (GW1 Sun 20 Dec, freeze Sat 26 Dec, release run Sun 27, fixes Mon 28 to Tue 29, demo Wed 30 Dec), A849's G1 date (Wed 9 Dec), A850's guard dates (blocking now Tue 8 Dec for PCK-07; the other guard dates follow plan v1.36), A855's FD-6a trigger (Sun 13 Dec 18:00 becomes Thu 10 Dec 18:00; the Architect's warnings and the Founder's alternative date follow the new dates) and A856's "until 30 Dec" (until the demo) are replaced. The gates are unchanged and still win over dates (SoT §40.2).
+
 ## 3. SoT v1.13: the binding subset
 
 | Section | Change |
@@ -131,4 +156,5 @@ Effect on earlier rulings: A849's "until G1 passes, no pull request refactors" i
 | **Stacking (A769)** | D2 and D3 stack on this pull request. |
 | **A858** | The registry in `noema` is untouched. PCK-08 merges only after this record. |
 | **A859** | Committed as an amendment, because D1 (docs#274) had merged before the order arrived. No SoT, PERD or plan text changes; the plan's dates are read as deadlines. The Steward's own start rule (AGENTS §3, item 3, "every task in its Needs column is Done") is a merge condition for a stacked branch and not a start condition, until the Architect says otherwise; AGENTS.md is not edited here. |
-| **Next free ruling** | **A860** |
+| **A860** | Committed beside A859. Dates in the SoT (§40.2, §40.3, Appendix D v1.13 row), plan v1.35, `tasks.csv`, `calendar.md`, the Tushe README and the SoT-derived registers still carry the A847 dates until a SoT v1.14 (the Founders') and plan v1.36 (D3a) follow; SOT-C-41 lists them. Until then this record governs (AGENTS §2, items 2 and 3). The Tushe delta v1.4 request date is corrected to Wed 9 Dec here, before the Founder sends it. |
+| **Next free ruling** | **A861** |
