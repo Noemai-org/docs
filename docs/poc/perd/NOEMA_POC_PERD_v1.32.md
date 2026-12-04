@@ -134,7 +134,7 @@ Applied from "DEC-2026-12-04-founder-wedge-governed-writes" (D1) and plan revisi
 2. **§25.1** lists the four governed capabilities and the added prohibited ones; REQ-CAP-002 no longer counts the prohibited set as eight. New REQ-CAP-006 and REQ-CAP-007.
 3. **§27.1** reserves the effect slot inside the E8 transaction; **§27.2** names `subject_ref` where it named `transaction_id` (the bytes for a transaction are identical). New REQ-EXE-009 to REQ-EXE-012.
 4. **§32.2** adds six Record events and the reason codes the decision table needs. New REQ-AUD-008.
-5. **§39.5** adds the write credential and the Action Connector contract. New REQ-OPS-006.
+5. **§39.5** adds the write credential and the Action Connector contract, and its "partner does not build" line and the §40.1 customer wording for a prohibited or ineligible monetary request are restated so that they agree with the bounded corrections (Codex P2 on docs#275). New REQ-OPS-006.
 6. New requirements in §22 (REQ-UND-001, REQ-UND-002), §23 (REQ-TRU-013 to REQ-TRU-016), §29 and §30 (REQ-VER-006 to REQ-VER-008), §34 (REQ-ENV-009 to REQ-ENV-011) and §45 (REQ-TST-011 to REQ-TST-013), each citing the SoT IDs it serves and the plan task that builds it.
 
 Every new item is labelled [REC] until a decision record adopts it (PERD P.2), except where it only restates a binding SoT v1.13 rule. Twenty-three requirements are added: the totals become 196 (P0 156, P1 37, P2 3).
@@ -957,7 +957,7 @@ Customer answers never show model confidence. "I don't know yet, and here is exa
 | Evidence is stale or a system is slow | That the check is delayed, and what happens next | Act on the stale value |
 | A write timed out | That the status is being confirmed | Say it failed; retry blindly |
 | Case creation verified | The case reference, the owning team and the clock (as configured) | Imply the transfer itself is resolved because a case exists |
-| A monetary request (refund, reverse, send) | That Noema cannot move money, and what it can do instead | Hint at a hidden payment tool; suggest resending |
+| A monetary request that is prohibited or ineligible (send, resend, reverse a success, a second remedy) | That Noema cannot do that, why (for example that the original succeeded or already has a remedy), and what it can do instead | Hint at a hidden payment tool; suggest resending |
 | Outcome pending at the bank | That it is still being processed, and that the enterprise app will update them when it changes | Promise a time the policy or evidence does not support |
 
 **Words reserved for verified states.** "Done", "sent", "credited", "refunded", "reversed", "failed", "successful" and "resolved" appear in customer text only when the matching fact is KNOWN or the matching verdict is ACHIEVED. The claim validator (§31.2) enforces this in all five locales.
@@ -4753,7 +4753,7 @@ Integration friction decides whether a pilot happens, so the partner's side is k
 
 `find_effect` may return `ABSENT_AUTHORITATIVE` only when the in-flight horizon has passed since the last dispatch and the read is read-your-writes consistent or past the declared lag bound. The deduplication window must exceed the retry horizon. A dated, signed qualification record places each command in tier A (autonomous), B (approve each write) or C (hand-off with independent verification); an enterprise sees which guarantee is missing for which command (REQ-OPS-006).
 
-**The partner does not build:** a policy engine, a workflow, prompt handling, an evidence store, retries, reconciliation logic or audit storage. It does not grant any credential that can move money, and it keeps no standing bulk data feed to Noema.
+**The partner does not build:** a policy engine, a workflow, prompt handling, an evidence store, retries, reconciliation logic or audit storage. It grants no credential that can originate a payment or perform an arbitrary transfer, adjustment or beneficiary change; the write credential is scoped per command to the authenticated customer's own resources and can perform only the specifically authorised, bounded corrections and updates of the registry [REC; SoT v1.13, BD-08, §34.1]. It keeps no standing bulk data feed to Noema.
 
 **The result the host app receives.** When an interaction finishes, the overlay posts one typed message to the host page's root listener, and the same facts arrive at the listener as signed events:
 
