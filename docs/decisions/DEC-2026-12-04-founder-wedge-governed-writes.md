@@ -1,11 +1,11 @@
-# DEC-2026-12-04 · Governed writes on one industry-agnostic engine (D1; A846 to A858)
+# DEC-2026-12-04 · Governed writes on one industry-agnostic engine (D1; A846 to A859)
 
 | | |
 |---|---|
-| **Status** | **Interim.** The Founder approved plan revision 3 on 4 Dec 2026 (22:20 WAT), every §15.2 recommendation included; the Architect ruled A846 to A858 the same day; the Repo Steward commits them. It counts once a Founder who did not author this pull request approves, from a personal account, and merges it (A111, A638; AGENTS §2, item 3). Until it merges, the plan is Interim (A846). |
+| **Status** | **Interim.** The Founder approved plan revision 3 on 4 Dec 2026 (22:20 WAT), every §15.2 recommendation included; the Architect ruled A846 to A858 the same day, and the Founder ordered A859 at 22:50 WAT; the Repo Steward commits them. It counts once a Founder who did not author this pull request approves, from a personal account, and merges it (A111, A638; AGENTS §2, item 3). Until it merges, the plan is Interim (A846). |
 | **Date** | 4 December 2026 |
 | **Owner** | The Founders (the decisions and the merge); Principal Architect (the rulings) |
-| **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A858 (§2); SoT v1.13, binding subset only (§3). |
+| **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A859 (§2); SoT v1.13, binding subset only (§3). |
 | **Supersedes** | **Amends** DEC-2026-10-12 (Tushe is the write substrate; the Noema reference target is the dated fallback), DEC-2026-11-03 (the dates of §2, item A847) and SoT §15.4 (a conformance capability may execute in the CI profile only). **Supersedes** A819's "after G1's critical PRs" for the N-package order only where A849 says so. Otherwise nothing; per ruling in §2. |
 | **Amends** | The SoT, by v1.13 (§3). It edits no other SoT section, no PERD or plan file, and no `AGENTS.md`: those follow in D2, D3 and D6 (plan §11.1). |
 | **Authority order applied** | SoT → decision records → PERD → plan |
@@ -15,7 +15,7 @@
 - Status: Interim; counts on merge by a non-author Founder's personal approval (A111, A638)
 - Date: 4 December 2026
 - Owner: Founders; Principal Architect
-- Decides: the Founder's decisions of 4 Dec 2026; A846 to A858; SoT v1.13 (binding subset)
+- Decides: the Founder's decisions of 4 Dec 2026; A846 to A859; SoT v1.13 (binding subset)
 - Decision: §1 to §3
 - Rationale and evidence: the Founder's approval of plan revision 3 (4 Dec 2026, 22:20 WAT) and the Architect's rulings of the same day, relayed to the Steward; the audit of `noema@b6242999` and `docs@4e56d69` the plan cites (16 findings, N1 to N16)
 - Affected requirement IDs / SoT sections: BD-03, BD-06, BD-08; §15.4; §34.1 to §34.3; §35.5; §38.3; §40.2, §40.3; US-10; §45 (INV-14 amended; INV-31 to INV-38 added); Appendix B and D; INV-01, INV-03, INV-05, INV-12, INV-17, INV-22, INV-25, INV-27; AGENT-08, AGENT-13, AGENT-15, AGENT-16
@@ -92,6 +92,17 @@ PLT-10 and UND-19 go to the role that authored UND-08 (noema#1150). The Steward 
 
 Pack v2 and the capability code may be written and pushed on branches before then. Nothing that un-prohibits a money capability merges before D1.
 
+### A859. Every task starts now (Founder order, 4 Dec 2026, 22:50 WAT; replaces the timing parts of A847, A849 and every agent prompt of 22:20)
+
+1. Every task in plan revision 3, §11.3, starts the moment its owner receives it. No task waits for a date, for G1, for another task or for Tushe.
+2. Dates are deadlines, not start dates. "Due" means the latest finish. Finishing earlier is expected.
+3. Dependencies never delay a start. A task whose input is not merged yet is built on a branch cut from the branch that holds that input (stacking: A769 and A773, up to four stacked on one pull request). Where the input does not exist yet, the owner builds against the contract or pack field as the plan writes it and merges the dependency's branch when it lands.
+4. Only merge order is protected, never work. This is the one safety line kept from A849 and A858: a pull request that refactors code the G1 path already composes merges after G1 passes, and is written, tested and reviewed now; anything that un-prohibits a money capability merges after D1 (merged).
+5. Each agent keeps every one of its tasks moving in parallel, as far as its capacity allows, and reports progress per task in its pull request body and status file.
+6. The Steward commits this ruling in the D1 record. D1 had already merged when the order arrived, so it is committed as an amendment to this record in its own pull request (AGENT-29).
+
+Effect on earlier rulings: A849's "until G1 passes, no pull request refactors" is now a merge rule, not a start rule. A858's bar on merging is met, because D1 has merged. A847's dates stand as deadlines.
+
 ## 3. SoT v1.13: the binding subset
 
 | Section | Change |
@@ -119,4 +130,5 @@ Pack v2 and the capability code may be written and pushed on branches before the
 | **Not edited here** | PERD §54 and the invariants map (D2), plan, `tasks.csv`, `calendar.md`, `AGENTS.md` and the `noema` copy (D3), the threat model (D5), the rest of the SoT and PERD (D6). `docs/poc/tushe/` (D4, docs#273). |
 | **Stacking (A769)** | D2 and D3 stack on this pull request. |
 | **A858** | The registry in `noema` is untouched. PCK-08 merges only after this record. |
-| **Next free ruling** | **A859** |
+| **A859** | Committed as an amendment, because D1 (docs#274) had merged before the order arrived. No SoT, PERD or plan text changes; the plan's dates are read as deadlines. The Steward's own start rule (AGENTS §3, item 3, "every task in its Needs column is Done") is a merge condition for a stacked branch and not a start condition, until the Architect says otherwise; AGENTS.md is not edited here. |
+| **Next free ruling** | **A860** |
