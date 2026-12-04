@@ -106,7 +106,7 @@ Pack v2 and the capability code may be written and pushed on branches before the
 | §45 | INV-14 amended; INV-31 to INV-38 added (INV-35 and INV-36 are worded from plan §4.1, K17 and K18) |
 | Appendix B, D | The invariant range is INV-01 to INV-38; the v1.13 row |
 
-**What v1.13 does not do.** It is the binding subset. The full sweep (GOV-37, D6, Mon 21 to Thu 24 Dec) follows. Until it lands, where an unswept section disagrees with a section named above, the sections named above govern; the Appendix D row says so.
+**What v1.13 does not do.** It is the binding subset. The full sweep (GOV-37, D6, Mon 21 to Thu 24 Dec) follows. Until it lands, where an unswept section disagrees with a section named above, the sections named above govern; the Appendix D row says so, and lists the four statements known today that the sweep must reconcile (the §30 fence table, the §33 non-goals, the §36 integration-credential line and §41.1's first sentences). Codex's P1 on this pull request found the same contradiction in §34.2's paragraph on credentials; that paragraph is amended in v1.13.
 
 ## 4. What the Steward did, and where the rulings are silent
 
