@@ -31,6 +31,8 @@ REQ-RES-002,Contradiction freeze,P0,RES,22. Transaction resolution and state rec
 REQ-RES-003,Resend advice,P0,RES,22. Transaction resolution and state reconciliation,POC-FR-14;US-04,REQ-EXP-002
 REQ-RES-004,Reversal precedence,P0,RES,22. Transaction resolution and state reconciliation,US-13,REQ-EXE-003
 REQ-RES-005,Convergence windows: expected lag versus real contradiction,P0,RES,22. Transaction resolution and state reconciliation,US-13;US-17;INV-20;AGENT-16;US-03;US-14,REQ-RES-001;REQ-RES-002;REQ-TRU-006
+REQ-UND-001,Generic candidates and pack-declared ranking,P1,UND,22. Transaction resolution and state reconciliation,INV-14,REQ-AMB-001
+REQ-UND-002,"Slots by type, one lexicon per pack, shared shape data",P1,UND,22. Transaction resolution and state reconciliation,INV-14;INV-02,REQ-UND-001
 REQ-TRU-001,"Exactly one outcome, fully attributed",P0,TRU,23. Trust Engine,POC-FR-06;PLAT-FR-05,REQ-AUD-001
 REQ-TRU-002,Fail-closed gate order,P0,TRU,23. Trust Engine,INV-16;POC-NFR-03;POC-FR-07;US-10,
 REQ-TRU-003,Target-bound three-layer authority,P0,TRU,23. Trust Engine,POC-FR-07;US-07,REQ-CTX-006
@@ -43,6 +45,10 @@ REQ-TRU-009,Confirmation contract,P0,TRU,23. Trust Engine,INV-25;US-18,REQ-UI-00
 REQ-TRU-010,Escalation disposition linkage,P0,TRU,23. Trust Engine,US-03;US-14;US-17;INV-25,REQ-TRU-008
 REQ-TRU-011,Mode 2-compatible Trust interface,P1,TRU,23. Trust Engine,POC-FR-16;BD-13;OD-15,
 REQ-TRU-012,Tenant rate limits and per-principal limits,P1,TRU,23. Trust Engine,,
+REQ-TRU-013,The effect-state lattice and pack classifications,P0,TRU,23. Trust Engine,INV-14;INV-32,REQ-RES-001
+REQ-TRU-014,"The decision table, finality and the exposure meter",P0,TRU,23. Trust Engine,INV-32;INV-31;INV-20,REQ-TRU-013
+REQ-TRU-015,The approval packet and a CONFIRM bound to it,P0,TRU,23. Trust Engine,AGENT-13;INV-25,REQ-TRU-009;REQ-EXE-001
+REQ-TRU-016,A verified pack set per tenant,P0,TRU,23. Trust Engine,INV-14,REQ-TRU-013
 REQ-AG-001,Graph as validated data,P0,AG,24. Enterprise Action Graph,INV-18,REQ-CAP-001
 REQ-AG-002,Routing targets are allowlisted,P0,AG,24. Enterprise Action Graph,AGENT-09,
 REQ-AG-003,The planner selects a path through the graph,P0,AG,24. Enterprise Action Graph,INV-18,REQ-AG-001;REQ-PLN-001
@@ -51,6 +57,8 @@ REQ-CAP-002,"Prohibited: registered, rejecting, unreachable",P0,CAP,25. Capabili
 REQ-CAP-003,"Limits, timeouts and circuit breakers per capability",P1,CAP,25. Capability Registry,AGENT-16,
 REQ-CAP-004,Compensation declared per capability,P0,CAP,25. Capability Registry,PLAT-NFR-19,REQ-CAP-001;REQ-AG-001
 REQ-CAP-005,Legacy-API protection,P0,CAP,25. Capability Registry,US-21,REQ-CAP-003;REQ-ENV-005
+REQ-CAP-006,Governed writes in the registry,P0,CAP,25. Capability Registry,BD-08;INV-05;INV-31;INV-34,REQ-CAP-001;REQ-CAP-002
+REQ-CAP-007,The Action Connector contract and the three routes,P0,CAP,25. Capability Registry,INV-33;INV-34;INV-37;INV-38,REQ-CAP-006
 REQ-PLN-001,Deterministic plans from registered nodes only,P0,PLN,26. Deterministic Planner,INV-18,REQ-AG-001
 REQ-PLN-002,Canonical plan hash,P0,PLN,26. Deterministic Planner,INV-18,
 REQ-PLN-003,"Compound requests are planned, not executed beyond scope",P2,PLN,26. Deterministic Planner,,REQ-INT-005
@@ -62,6 +70,10 @@ REQ-EXE-005,Silence is OUTCOME_UNKNOWN,P0,EXE,27. Execution Controller,INV-07;AG
 REQ-EXE-006,No retry without a new grant,P0,EXE,27. Execution Controller,INV-24;AGENT-08;INV-15,REQ-RCV-001
 REQ-EXE-007,Adapter response normalisation,P0,EXE,27. Execution Controller,AGENT-24,REQ-ENV-001
 REQ-EXE-008,Tenant kill switch,P0,EXE,27. Execution Controller,,REQ-SEC-006
+REQ-EXE-009,The effect slot,P0,EXE,27. Execution Controller,INV-31;INV-37;AGENT-08,REQ-EXE-001;REQ-EXE-004
+REQ-EXE-010,The connector runtime and the tier gate,P0,EXE,27. Execution Controller,INV-34;INV-33,REQ-CAP-007;REQ-EXE-009
+REQ-EXE-011,Capability binding and revalidation from pack data,P1,EXE,27. Execution Controller,INV-14;INV-17,REQ-EXE-010
+REQ-EXE-012,"`subject_ref` in the idempotency key, byte-identical",P0,EXE,27. Execution Controller,INV-08,REQ-EXE-003
 REQ-STM-001,Executable transition table,P0,STM,28. State machine,,
 REQ-STM-002,Never collapse pending or unknown into terminal,P0,STM,28. State machine,BD-10,
 REQ-VER-001,Independent verification after the settle window,P0,VER,29. Outcome verification,INV-04;AGENT-21;POC-FR-09;AGENT-16;US-06;US-16,REQ-VER-002
@@ -69,11 +81,14 @@ REQ-VER-002,Predicate language,P0,VER,29. Outcome verification,,
 REQ-VER-003,Verdict values and RecoveryRequest,P0,VER,29. Outcome verification,INV-15;PLAT-FR-10;US-16,REQ-RCV-001
 REQ-VER-004,Durable outcome watch,P0,VER,29. Outcome verification,INV-28;US-17,REQ-ENV-003
 REQ-VER-005,`outcome.updated` callback,P0,VER,29. Outcome verification,,REQ-API-006
+REQ-VER-006,"Verification by the read credential, independent of the write",P0,VER,29. Outcome verification,INV-38;INV-04;INV-22,REQ-VER-001
+REQ-VER-007,The post-remedy watch and exposure release,P0,VER,29. Outcome verification,INV-36;INV-32;INV-30,REQ-VER-006
 REQ-RCV-001,Recovery only through Trust,P0,RCV,30. Recovery and reconciliation,INV-15,REQ-EXE-006
 REQ-RCV-002,Verify-by-key before any retry,P0,RCV,30. Recovery and reconciliation,POC-FR-10;US-06,
 REQ-RCV-003,Recovery budget and escalation,P0,RCV,30. Recovery and reconciliation,,
 REQ-RCV-004,Late evidence after escalation,P1,RCV,30. Recovery and reconciliation,,REQ-VER-005
 REQ-RCV-005,Compensation executed through Trust,P0,RCV,30. Recovery and reconciliation,INV-15;AGENT-08,REQ-CAP-004;REQ-RCV-001
+REQ-VER-008,Recovery on authoritative absence,P0,VER,30. Recovery and reconciliation,INV-37;INV-07;AGENT-08,REQ-VER-006;REQ-EXE-009
 REQ-EXP-001,"Facts-in, text-out renderer in the model service",P0,EXP,31. Explanation Engine,INV-22;AGENT-05;INV-13,REQ-EXP-002
 REQ-EXP-002,Claim validator and fallback,P0,EXP,31. Explanation Engine,INV-13;AGENT-17,
 REQ-EXP-003,Register and language,P1,EXP,31. Explanation Engine,POC-FR-11,
@@ -85,6 +100,7 @@ REQ-AUD-004,Correlation chain everywhere,P0,AUD,32. Audit and provenance,PLAT-NF
 REQ-AUD-005,Nightly and on-demand chain verification,P0,AUD,32. Audit and provenance,INV-11,
 REQ-AUD-006,Authenticated Record writers,P0,AUD,32. Audit and provenance,,REQ-AUD-001;REQ-AUD-005;REQ-SEC-005
 REQ-AUD-007,External anchoring of chain heads,P0,AUD,32. Audit and provenance,AGENT-14;OD-06,REQ-AUD-005;REQ-AUD-006
+REQ-AUD-008,The new Record events and the emitter registry,P0,AUD,32. Audit and provenance,INV-10;INV-11;INV-14;AGENT-15,REQ-AUD-001
 REQ-MEM-001,"Memory is data, never authority",P0,MEM,33. Operational memory,,
 REQ-MEM-002,Every failure becomes a regression case,P0,MEM,33. Operational memory,AGENT-23,REQ-TST-005
 REQ-MEM-003,Labelled pairs by design,P1,MEM,33. Operational memory,INV-01,REQ-MEM-001;REQ-AUD-001
@@ -97,6 +113,9 @@ REQ-ENV-005,Hostility proxy contingency,P0,ENV,34. Synthetic enterprise,,
 REQ-ENV-006,Synthetic labelling,P0,ENV,34. Synthetic enterprise,AGENT-25,
 REQ-ENV-007,Phase A acceptance before integration,P0,ENV,34. Synthetic enterprise,,REQ-ENV-001;REQ-ENV-002;REQ-ENV-004
 REQ-ENV-008,Synthetic case service (mock-case),P0,ENV,34. Synthetic enterprise,US-05;US-06;US-19,REQ-ENV-004;REQ-ENV-002;REQ-NFR-006
+REQ-ENV-009,The Noema reference target,P1,ENV,34. Synthetic enterprise,INV-34,REQ-ENV-008;REQ-CAP-007
+REQ-ENV-010,The Tushe write mapping and the qualification smoke test,P1,ENV,34. Synthetic enterprise,INV-34,REQ-ENV-009
+REQ-ENV-011,FaultPlan v3 and the crash-point driver,P1,ENV,34. Synthetic enterprise,INV-37;INV-30;AGENT-12,REQ-TST-004
 REQ-VOI-001,Voice compiles to the same canonical input,P0,VOI,35. Voice and input workstream,POC-FR-01;BD-14,REQ-INP-001
 REQ-VOI-002,Provider-neutral streaming speech,P0,VOI,35. Voice and input workstream,BD-16;OD-04,
 REQ-VOI-003,Confidence propagation,P0,VOI,35. Voice and input workstream,,
@@ -115,6 +134,7 @@ REQ-API-005,Internal APIs: mTLS and contract-only,P0,API,39. API and event contr
 REQ-API-007,Overlay and host result message,P1,API,39. API and event contracts,,REQ-API-006;REQ-UI-001
 REQ-API-008,Inbound event inbox,P0,API,39. API and event contracts,,REQ-VER-004
 REQ-API-006,Signed outbound events,P0,API,39. API and event contracts,,
+REQ-OPS-006,Connector qualification and tier record,P1,OPS,39. API and event contracts,INV-34;INV-37,REQ-CAP-007
 REQ-UI-001,Customer overlay,P1,UI,40. UI and UX requirements,POC-FR-11,REQ-API-001
 REQ-UI-002,Clarification and confirmation cards,P0,UI,40. UI and UX requirements,US-02;US-18,
 REQ-UI-003,Evidence panel,P0,UI,40. UI and UX requirements,POC-FR-17,REQ-AUD-003
@@ -149,6 +169,9 @@ REQ-TST-007,Operational and load tests,P1,TST,45. Test strategy,INV-28;INV-30,RE
 REQ-TST-008,Crash-point matrix for Execution,P0,TST,45. Test strategy,,REQ-EXE-001;REQ-VER-001;REQ-TST-007
 REQ-TST-009,Chaos on every relevant merge,P0,TST,45. Test strategy,,REQ-TST-005;REQ-TST-008;REQ-ENV-005
 REQ-TST-010,Static-analysis gates,P1,TST,45. Test strategy,,REQ-NFR-005
+REQ-TST-011,Neutrality guards that test behaviour,P1,TST,45. Test strategy,INV-14,REQ-TST-001
+REQ-TST-012,Adversarial write families and the qualification kit,P0,TST,45. Test strategy,INV-22;INV-31;INV-38,REQ-TST-001;REQ-TST-004
+REQ-TST-013,Claims are synthetic results,P1,TST,45. Test strategy,AGENT-18,REQ-TST-012
 REQ-BEN-001,"Fully specified, versioned cases",P0,BEN,48. Benchmark design,,
 REQ-BEN-002,Runner and oracle client,P0,BEN,48. Benchmark design,,REQ-ENV-002
 REQ-BEN-003,Held-out custody,P0,BEN,48. Benchmark design,OD-16,

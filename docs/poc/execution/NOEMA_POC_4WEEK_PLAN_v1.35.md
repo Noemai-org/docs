@@ -885,7 +885,7 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| CON-11 | Connector contract: `action-connector.v1`, `connector-mapping.v1` (the declarative mapping) and `qualification-record.v2` (tiers A, B, C and absence conditions). Generated models by `tools/codegen` only. | IL | — | — | Contracts merged with goldens; generated models regenerated, not edited |
+| CON-11 | Connector contract: `action-connector.v1`, `connector-mapping.v1` (the declarative mapping) and `qualification-record.v2` (tiers A, B, C and absence conditions). Generated models by `tools/codegen` only. | IL | REQ-CAP-007 | — | Contracts merged with goldens; generated models regenerated, not edited |
 | GOV-33 | **D2 · PERD v1.32 delta.** New file only: §54 item 1; §25 registry rows; §27 slot in the spend transaction; §32.2 events; §39.5 credentials and connector; the new REQ blocks every new task traces to; regenerated `requirements-index.csv`. | Steward, Architect | — | GOV-32 | D2 merged; every new task row names a PERD REQ (replaces the `—` in this plan's REQ cells by the next plan version) |
 | GOV-34 | **D3 · Plan v1.35, change request, tasks and AGENTS.md.** This file; `CR-2026-12-04-governed-writes-rebaseline`; `tasks.csv`; `calendar.md`; the execution README; `templates/demo-preflight.md`; AGENTS.md §0 dates, §5 money line and §14 stop condition for an unqualified connector (Tier 1: a Founder approves); the `noema` copy re-synced in its own pull request. | Steward | — | GOV-32 | D3 merged by a non-author Founder; the three index checks green; `noema` copy re-synced |
 | SEC-17 | **D5 · Security documents.** `threat-model.md`, `threat-to-test-map.md`, `trust-boundary-map.md`: remedy duplication, remedy without finality, late success, outside writers, lying acknowledgement, premature absence, approval-packet tampering, self-approval, account takeover via contact change, connector misrepresentation, tier downgrade. | SR | — | GOV-32 | Three files merged; every threat names a test |
@@ -897,7 +897,7 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
 | CON-10 | **Contracts, part 1** (part 2 due Sun 13 Dec): `enums.v2`, `pack.v2`, `money.v2`, `intent-slot.v3`, `record-event.v4`, `decision-record.v3`, `errors.v4`, `capability-descriptor.v3`, `integration-contract.v2`, `fault-plan.v3`. **Part 2 (Sun 13 Dec):** `candidates-request.v2`, `candidates-response.v3`, `intent-node.v2`. Each change follows AGENT-15. | C2 | — | — | Part 1 merged Tue 8 Dec and part 2 merged Sun 13 Dec, each with a version bump, a migration note and regenerated models |
-| PCK-07 | Neutrality guards and the pack checker (N10, N11): behaviour tests, not word lists. **Report-only from Tue 8 Dec; blocking from Wed 23 Dec.** | IL | — | CON-10 | Guards run in CI in report-only mode; the switch to blocking is a dated change on Wed 23 Dec, not a code edit |
+| PCK-07 | Neutrality guards and the pack checker (N10, N11): behaviour tests, not word lists. **Report-only from Tue 8 Dec; blocking from Wed 23 Dec.** | IL | REQ-TST-011 | CON-10 | Guards run in CI in report-only mode; the switch to blocking is a dated change on Wed 23 Dec, not a code edit |
 | REC-12 | **N8 · Offline verifiable Record.** An exported bundle plus public keys that an auditor verifies without trusting our servers, including the anchor check. Gate: build at G2. Open: OD-P-155. **No later than Tue 8 Dec (A825).** | C1 | REQ-AUD-007 | REC-01; SEC-14 | **The bundle exporter and the offline verifier (chain, signatures, tamper tests) (A830):** an auditor verifies a bundle offline from the public keys alone and a tampered bundle fails; **the anchor check is added when REC-07 merges and must land before the freeze (Sat 26 Dec 18:00)** |
 | REC-14 | **N10 · Causal record completeness.** Pre and post state shown together, the delegation, the policy rule and the evidence snapshot; one mapping table from outcome verdicts to the lifecycle (no new state machine). Gate: G2. Open: OD-P-157. **No later than Tue 8 Dec (A825).** | C2 | REQ-AUD-001 | REC-01 | The reconstruction shows the five parts together; the mapping table adds no state and points to the SoT; tests show UNKNOWN and CONTRADICTORY never become success |
 | REL-03 | **N11 · Version pinning and release attestation.** Every decision records provider, model, prompt and pack versions; a change cannot promote until the scorecard and replay pass, producing a signed attestation. Gate: G3. Open: OD-P-158. **No later than Tue 8 Dec (A825).** | IL, C2 | REQ-BEN-001 | — | Every decision carries the four versions; a promotion without a passing scorecard and replay is refused; the attestation is signed with the key the SoT's key policy names **Needs REL-01 is dropped here (plan v1.35): this row is dated Tue 8 Dec and REL-01 is now Sat 26 Dec; the attestation is produced again on the release candidate.** |
@@ -913,8 +913,8 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| ENV-23 | **Reference target.** `synthetic/reference_target/`, a generic versioned-record service that speaks `action-connector.v1` natively, built outside the core (REQ-ENV-008), SYNTHETIC, with its own read and write credentials. The connector reference, the kit's self-test, the `tel` target and the FD-6a fallback. | V | — | CON-11 | Target runs under the reference profile; the qualification kit's self-test passes against it |
-| EXE-17 | **N5 · Key rename**, byte-identical output. Starts after G1 (Wed 9 Dec). | C1 | — | — | Idempotency vectors byte-identical before and after the rename |
+| ENV-23 | **Reference target.** `synthetic/reference_target/`, a generic versioned-record service that speaks `action-connector.v1` natively, built outside the core (REQ-ENV-008), SYNTHETIC, with its own read and write credentials. The connector reference, the kit's self-test, the `tel` target and the FD-6a fallback. | V | REQ-ENV-009 | CON-11 | Target runs under the reference profile; the qualification kit's self-test passes against it |
+| EXE-17 | **N5 · Key rename**, byte-identical output. Starts after G1 (Wed 9 Dec). | C1 | REQ-EXE-012 | — | Idempotency vectors byte-identical before and after the rename |
 
 ### Friday 11 December · Approval evidence, the brake and the packet
 
@@ -922,7 +922,7 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 |---|---|---|---|---|---|
 | TRU-15 | **N2 · Approval evidence.** Above a threshold the pack's policy sets, approval comes through a channel an agent cannot drive, after a fresh login, showing the exact action; the confirmation records the method, freshness and channel and is signed over `binding_hash`. Extends TRU-07 and the MAKER_CHECKER rule. Gate: design now, build at G2. Open: OD-P-150. **Re-dated to Fri 11 Dec (plan v1.35 §10; was Mon 7 Dec, A825); it feeds CON-12 and UI-07.** | C1 | REQ-TRU-009 | TRU-07; CON-09 | A confirmation event records method, freshness and channel and is signed over `binding_hash`; a pack rule requires it above the policy's threshold; the N13 cases "an agent self-approves through an open session" and "an old approval is replayed" are refused |
 | EXE-12 | **N5 · Emergency brake.** Extend the tenant kill switch to scoped (per capability or agent), void open grants on engage, cancel queued work, fence in-flight work and reconcile it; document that it stops future work, not a committed external change. Extends EXE-06. Gate: G2. Open: OD-P-152. **Re-dated to Fri 11 Dec (plan v1.35 §10; was Mon 7 Dec, A825).** | EL, C1 | REQ-EXE-008; REQ-OPS-002 | EXE-06 | A scoped engage voids open grants, refuses new ones, cancels queued work and fences in-flight work, which is reconciled and never re-dispatched; the Record names the scope and the operator; the documentation states the limit |
-| CON-12 | **Approval packet:** contract (`approval-packet.v1`), assembly and migration (`0053_approval_packet.sql`). | C1 | — | CON-10; TRU-15 | Packet contract merged; assembly tested; migration forward-only |
+| CON-12 | **Approval packet:** contract (`approval-packet.v1`), assembly and migration (`0053_approval_packet.sql`). | C1 | REQ-TRU-015 | CON-10; TRU-15 | Packet contract merged; assembly tested; migration forward-only |
 | REC-17 | **Emitter registry migration** (`0051_emitter_registry.sql`), replacing the CHECK list of Tushe names. After G1. EL gives the independent read. | V | — | — | Migration forward-only, indexes named, per-power grants; EL's independent read recorded |
 | GOV-35 | **Discovery guide and log** (plan rev 3 §13). | FND | — | — | Guide and log committed in `discovery-log.md` |
 | BIZ-04 | **N14 · Moat evidence, pitch.** Keep neutrality across providers in the pitch. Gate: G3. **No later than Fri 11 Dec (A825).** | FND | — | — | The pitch wording states neutrality across providers and claims nothing the benchmark has not shown **Needs BIZ-01 is dropped here (plan v1.35): this row stays on Fri 11 Dec and BIZ-01 is now Tue 22 Dec; the wording claims nothing the benchmark has not shown.** |
@@ -931,53 +931,53 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| TRU-16 | **N1 · Lattice and finality declarations.** After G1. | C1 | — | — | Effect-state lattice and finality declared as pack data; no industry terms in core |
-| EXE-16 | **N4 · Capability binding and generic revalidation.** After G1. | EL | — | — | Binding is by capability descriptor; revalidation is generic; refusal tests seen failing first |
+| TRU-16 | **N1 · Lattice and finality declarations.** After G1. | C1 | REQ-TRU-013 | — | Effect-state lattice and finality declared as pack data; no industry terms in core |
+| EXE-16 | **N4 · Capability binding and generic revalidation.** After G1. | EL | REQ-EXE-011 | — | Binding is by capability descriptor; revalidation is generic; refusal tests seen failing first |
 | OUT-07 | **N9 · Generic target record.** After G1. | C2 | — | — | Outcome reads a generic target record; verdict tests unchanged |
 
 ### Sunday 13 December · Effect slot, pack set, Tushe qualification smoke test at 18:00
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| EXE-14 | **Effect slot.** `0049_effect_slot.sql`, `UNIQUE (tenant_id, slot_key, slot_epoch)`, the slot inside the spend transaction, and a property test. | C2 | — | CON-10 | Concurrent remedy attempts give one effect; the property test seen failing first; Record events asserted |
-| TRU-19 | **N16 · Pack set per tenant** (`0054_tenant_pack_set.sql`), so two packs run in one tenant. After G1. | EL (composition), C1 (trust) | — | — | `fin` and `acct` load in one tenant; cross-pack leakage tests green |
-| BEN-38 | **Qualification kit** for connector tiers A, B and C. | B | — | CON-11 | Kit runs against the reference target and yields a tier |
-| ENV-22 | **Tushe mapping and adapter; qualification smoke test, Sun 13 Dec 18:00.** Needs Tushe's write endpoints and API description (Tushe's commitment for Sat 12 Dec). **FD-6a trigger:** if Tushe has not delivered and passed the smoke test by Sun 13 Dec 18:00, the writes run on the reference target and the demo says so. | IL | — | CON-11 | Smoke test passed on Tushe, or the FD-6a fallback recorded |
+| EXE-14 | **Effect slot.** `0049_effect_slot.sql`, `UNIQUE (tenant_id, slot_key, slot_epoch)`, the slot inside the spend transaction, and a property test. | C2 | REQ-EXE-009 | CON-10 | Concurrent remedy attempts give one effect; the property test seen failing first; Record events asserted |
+| TRU-19 | **N16 · Pack set per tenant** (`0054_tenant_pack_set.sql`), so two packs run in one tenant. After G1. | EL (composition), C1 (trust) | REQ-TRU-016 | — | `fin` and `acct` load in one tenant; cross-pack leakage tests green |
+| BEN-38 | **Qualification kit** for connector tiers A, B and C. | B | REQ-TST-012 | CON-11 | Kit runs against the reference target and yields a tier |
+| ENV-22 | **Tushe mapping and adapter; qualification smoke test, Sun 13 Dec 18:00.** Needs Tushe's write endpoints and API description (Tushe's commitment for Sat 12 Dec). **FD-6a trigger:** if Tushe has not delivered and passed the smoke test by Sun 13 Dec 18:00, the writes run on the reference target and the demo says so. | IL | REQ-ENV-010 | CON-11 | Smoke test passed on Tushe, or the FD-6a fallback recorded |
 
 ### Monday 14 December · Connector runtime
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| EXE-15 | **Connector runtime and tier gate** (`0050_connector_qualification.sql`): dispatch through the connector runtime; tier check at bind. | EL | — | CON-11 | A connector below the capability's minimum tier is refused at bind; a refusal event is recorded |
+| EXE-15 | **Connector runtime and tier gate** (`0050_connector_qualification.sql`): dispatch through the connector runtime; tier check at bind. | EL | REQ-EXE-010, REQ-OPS-006 | CON-11 | A connector below the capability's minimum tier is refused at bind; a refusal event is recorded |
 
 ### Tuesday 15 December · The write path begins
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
 | EXE-13 | **N6 · Tripwires.** Pack-data rules that auto-engage the kill switch on a chain-verification failure, a spike in UNKNOWN verdicts, an injection surge, repeated stale-version rejections or tenant-wide velocity; an operator clears it. Thresholds are Founder data (AGENT-16). Gate: G2. Open: OD-P-153. **Re-dated to Tue 15 Dec (plan v1.35 §10; was Tue 8 Dec, A825).** | EL, C1 | REQ-EXE-008; REQ-OPS-002 | EXE-12 | Rules are pack data with no code default; the chain-verification trigger engages the switch in a test; only an operator clears; each firing is a Record event naming the rule; no threshold is in code |
-| PCK-08 | **`fin` pack v2:** capabilities A to C, the prohibited list (resend included), the intent, profile, outcomes, recon rules (lattice and finality), policy (the pack's approval threshold, caps, envelopes, windows; Founder data with owner and version), graph and packet fields. | C2 | — | TRU-16 | Pack checker green; values are Founder data in the pack, never in code |
+| PCK-08 | **`fin` pack v2:** capabilities A to C, the prohibited list (resend included), the intent, profile, outcomes, recon rules (lattice and finality), policy (the pack's approval threshold, caps, envelopes, windows; Founder data with owner and version), graph and packet fields. | C2 | REQ-CAP-006 | TRU-16 | Pack checker green; values are Founder data in the pack, never in code |
 | BEN-33 | **N13 · Adversarial cases (Tier 0, zero tolerance).** Account access without delegation is refused; an agent self-approves through an open session; an old approval is replayed; the agent keeps acting after the brake; the payload changes after the grant; delegation is revoked mid-flight; the model is unavailable after submitting an intent and Noema still verifies and recovers. Gate: G2. **Folded into BEN-35 (plan v1.35 §10; was no later than Wed 9 Dec 10:00 (A825).** | B | REQ-BEN-001 | BEN-04; TRU-15; EXE-11; EXE-12 | The seven cases are in the suite as Tier 0 with zero tolerance, each linked to its case ID, and each is refused or recovered as stated. **While no delegation is ever issued (Mode 2 is not built, POC-FR-16; CON-09 adds only nullable fields), "account access without delegation" asserts that any session that is not a verified human principal is refused, and "delegation revoked mid-flight" asserts that a delegation reference is never accepted from a request; neither case may pass by doing nothing.** A miss of BEN-33 is reported to the Founders at once |
 
 ### Wednesday 16 December · Decision table, `acct` pack and FaultPlan v3
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| ENV-21 | **FaultPlan v3** with Tushe and the proxy; crash driver. | IL | — | ENV-22 | Faults come from FaultPlan v3 and the proxy, never mocked |
-| TRU-17 | **Decision table, finality, exposure meter and CONFIRM with the evidence packet** (`0052_exposure_meter.sql`). | C1 | — | TRU-16; CON-12 | Finality and exposure refusals pass; the packet hash is inside the binding hash |
+| ENV-21 | **FaultPlan v3** with Tushe and the proxy; crash driver. | IL | REQ-ENV-011 | ENV-22 | Faults come from FaultPlan v3 and the proxy, never mocked |
+| TRU-17 | **Decision table, finality, exposure meter and CONFIRM with the evidence packet** (`0052_exposure_meter.sql`). | C1 | REQ-TRU-014 | TRU-16; CON-12 | Finality and exposure refusals pass; the packet hash is inside the binding hash |
 | PCK-09 | **`acct` pack v1:** `acct.cap.update_contact_channel` (GUARDED_UPDATE). | EL | — | TRU-19 | Pack checker green; contact substitution refused |
 
 ### Thursday 17 December · Verification and watch
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| OUT-06 | **Verification by read credential; post-remedy watch; exposure release; incidents.** | C2 | — | TRU-17 | `find_effect` results FOUND, ABSENT_AUTHORITATIVE and NOT_YET_KNOWN drive the verdict; Record events asserted |
+| OUT-06 | **Verification by read credential; post-remedy watch; exposure release; incidents.** | C2 | REQ-VER-006, REQ-VER-007 | TRU-17 | `find_effect` results FOUND, ABSENT_AUTHORITATIVE and NOT_YET_KNOWN drive the verdict; Record events asserted |
 
 ### Friday 18 December · Recovery, Record, approval card and locales
 
 | ID | Task | Owner | REQ | Needs | Done when |
 |---|---|---|---|---|---|
-| RCV-05 | **Recovery on authoritative absence** (INV-37). | V | — | OUT-06 | Recovery runs only on ABSENT_AUTHORITATIVE; never on silence |
-| REC-16 | **Record events and reconstruction** of remedies, packets and work orders. | C2 | — | CON-10 | Reconstruction shows the remedy, the packet and the work order from the Record alone |
+| RCV-05 | **Recovery on authoritative absence** (INV-37). | V | REQ-VER-008 | OUT-06 | Recovery runs only on ABSENT_AUTHORITATIVE; never on silence |
+| REC-16 | **Record events and reconstruction** of remedies, packets and work orders. | C2 | REQ-AUD-008 | CON-10 | Reconstruction shows the remedy, the packet and the work order from the Record alone |
 | UI-07 | **Approval card with the full packet; tier B and C views.** Scope: PERD §40 minimum only. | FE | — | CON-12 | Card shows only backend-verified state; WCAG 2.2 AA |
 | VOI-19 | **N15 · Locales as configuration** validated against the provider map; voice study configuration; bench manifest moved to `packs/fintech/bench/`. | V | — | — | No locale list in code; provider-map validation test |
 
@@ -993,7 +993,7 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 |---|---|---|---|---|---|
 | REC-15 | **N12 · Incident disclosure bundle.** One export of the affected Record range, the controls that failed, and the versions in force. Gate: after G2. Open: OD-P-159. **Re-dated to Mon 21 Dec (plan v1.35 §10; was Wed 9 Dec, A825).** | EL | REQ-AUD-004 | REC-12 | A tenant-scoped, redacted export of a Record range, with the failed controls taken from the Record's events and the versions in force |
 | EXP-07 | **N7 and N8 · Generic subject facts; locale formats from pack data.** | V | — | CON-10 | No locale or currency formats in code |
-| BEN-37 | **Metrics and scorecard** (plan rev 3 §9). | B | — | BEN-35 | Scorecard regenerates identically from the run ID |
+| BEN-37 | **Metrics and scorecard** (plan rev 3 §9). | B | REQ-TST-013 | BEN-35 | Scorecard regenerates identically from the run ID |
 
 ### Tuesday 22 December · G4 Comparison and G5 Voice, and the candidate rankers
 
@@ -1020,7 +1020,7 @@ Acceptance is Tushe's final written response, due no later than this date (DEC-2
 | BIZ-03 | Business metrics and the Appendix B scoreboard generated from the run ID; no ROI claim; baseline labelled simulated | B | REQ-BIZ-001, REQ-BIZ-002 | BEN-24, BIZ-01 | Scoreboard regenerates identically from the run ID |
 | GOV-13 | **G4 and G5 reviews** at 16:00 on Tue 22 Dec | B, REV, V, EL | — | BEN-24, VOI-14, BEN-21, BEN-22, BIZ-01, ARM-04, BEN-23, BIZ-02, UI-06, BEN-25, VOI-15, BIZ-03 | Gate records committed |
 | PLT-10 | **N6 and N12 to N14 (with UND-19):** the Go and Python candidate rankers and the shared comparator vectors, under one owner; the generic candidate is an attribute map typed by the pack. **Owner: the role that authored UND-08 (noema#1150), which is C2 (A857).** | C2 | — | CON-10 | Shared vectors in `contracts/fixtures` used by Go and Python, red first; both rankers convert; the neutrality guards stay green |
-| UND-19 | **N12 to N14 (with PLT-10):** the Python side of the same conversion, under the same owner (A857). New intents need no model-service code after this. | C2 | — | PLT-10 | Python and Go agree on every shared vector |
+| UND-19 | **N12 to N14 (with PLT-10):** the Python side of the same conversion, under the same owner (A857). New intents need no model-service code after this. | C2 | REQ-UND-001, REQ-UND-002 | PLT-10 | Python and Go agree on every shared vector |
 
 ### Wednesday 23 December · Guards become blocking
 
@@ -1397,6 +1397,8 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-RES-003 | Resend advice | P0 | RES-03 |
 | REQ-RES-004 | Reversal precedence | P0 | RES-04 |
 | REQ-RES-005 | Convergence windows: expected lag versus real contradiction | P0 | PCK-05, RES-05 |
+| REQ-UND-001 | Generic candidates and pack-declared ranking | P1 | UND-19 |
+| REQ-UND-002 | Slots by type, one lexicon per pack, shared shape data | P1 | UND-19 |
 | REQ-TRU-001 | Exactly one outcome, fully attributed | P0 | TRU-01, TRU-05, TRU-13, TRU-14 |
 | REQ-TRU-002 | Fail-closed gate order | P0 | TRU-02, TRU-14 |
 | REQ-TRU-003 | Target-bound three-layer authority | P0 | TRU-04 |
@@ -1409,6 +1411,10 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-TRU-010 | Escalation disposition linkage | P0 | TRU-10 |
 | REQ-TRU-011 | Mode 2-compatible Trust interface | P1 | TRU-12 |
 | REQ-TRU-012 | Tenant rate limits and per-principal limits | P1 | TRU-11 |
+| REQ-TRU-013 | The effect-state lattice and pack classifications | P0 | TRU-16 |
+| REQ-TRU-014 | The decision table, finality and the exposure meter | P0 | TRU-17 |
+| REQ-TRU-015 | The approval packet and a CONFIRM bound to it | P0 | CON-12 |
+| REQ-TRU-016 | A verified pack set per tenant | P0 | TRU-19 |
 | REQ-AG-001 | Graph as validated data | P0 | PCK-01, PCK-02, PCK-04 |
 | REQ-AG-002 | Routing targets are allowlisted | P0 | PCK-01 |
 | REQ-AG-003 | The planner selects a path through the graph | P0 | PLN-03 |
@@ -1417,6 +1423,8 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-CAP-003 | Limits, timeouts and circuit breakers per capability | P1 | CAP-01 |
 | REQ-CAP-004 | Compensation declared per capability | P0 | CAP-02 |
 | REQ-CAP-005 | Legacy-API protection | P0 | CAP-03 |
+| REQ-CAP-006 | Governed writes in the registry | P0 | PCK-08 |
+| REQ-CAP-007 | The Action Connector contract and the three routes | P0 | CON-11 |
 | REQ-PLN-001 | Deterministic plans from registered nodes only | P0 | PLN-01 |
 | REQ-PLN-002 | Canonical plan hash | P0 | PLN-01 |
 | REQ-PLN-003 | Compound requests are planned, not executed beyond scope | P2 | PLN-02 |
@@ -1428,6 +1436,10 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-EXE-006 | No retry without a new grant | P0 | EXE-02, STM-04 |
 | REQ-EXE-007 | Adapter response normalisation | P0 | ENV-04, ENV-11, EXE-05, EXE-09 |
 | REQ-EXE-008 | Tenant kill switch | P0 | EXE-06, EXE-10, EXE-12, EXE-13 |
+| REQ-EXE-009 | The effect slot | P0 | EXE-14 |
+| REQ-EXE-010 | The connector runtime and the tier gate | P0 | EXE-15 |
+| REQ-EXE-011 | Capability binding and revalidation from pack data | P1 | EXE-16 |
+| REQ-EXE-012 | `subject_ref` in the idempotency key, byte-identical | P0 | EXE-17 |
 | REQ-STM-001 | Executable transition table | P0 | STM-01, STM-03, STM-05 |
 | REQ-STM-002 | Never collapse pending or unknown into terminal | P0 | STM-02 |
 | REQ-VER-001 | Independent verification after the settle window | P0 | OUT-01, EXE-05 |
@@ -1435,11 +1447,14 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-VER-003 | Verdict values and RecoveryRequest | P0 | OUT-01 |
 | REQ-VER-004 | Durable outcome watch | P0 | OUT-03 |
 | REQ-VER-005 | `outcome.updated` callback | P0 | PLT-08, OUT-05 |
+| REQ-VER-006 | Verification by the read credential, independent of the write | P0 | OUT-06 |
+| REQ-VER-007 | The post-remedy watch and exposure release | P0 | OUT-06 |
 | REQ-RCV-001 | Recovery only through Trust | P0 | RCV-01, STM-05 |
 | REQ-RCV-002 | Verify-by-key before any retry | P0 | OUT-01, STM-04, RCV-02 |
 | REQ-RCV-003 | Recovery budget and escalation | P0 | RCV-02, STM-05 |
 | REQ-RCV-004 | Late evidence after escalation | P1 | RCV-03 |
 | REQ-RCV-005 | Compensation executed through Trust | P0 | RCV-04 |
+| REQ-VER-008 | Recovery on authoritative absence | P0 | RCV-05 |
 | REQ-EXP-001 | Facts-in, text-out renderer in the model service | P0 | EXP-03 |
 | REQ-EXP-002 | Claim validator and fallback | P0 | EXP-01, EXP-02, BEN-14 |
 | REQ-EXP-003 | Register and language | P1 | GOV-10, EXP-04 |
@@ -1451,6 +1466,7 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-AUD-005 | Nightly and on-demand chain verification | P0 | REC-05 |
 | REQ-AUD-006 | Authenticated Record writers | P0 | SEC-12, GOV-28, EXE-07, EXE-08, SEC-13, REC-08 |
 | REQ-AUD-007 | External anchoring of chain heads | P0 | SEC-14, SEC-16, REC-11, REC-07, REC-12 |
+| REQ-AUD-008 | The new Record events and the emitter registry | P0 | REC-16 |
 | REQ-MEM-001 | Memory is data, never authority | P0 | MEM-01 |
 | REQ-MEM-002 | Every failure becomes a regression case | P0 | MEM-02 |
 | REQ-MEM-003 | Labelled pairs by design | P1 | MEM-03 |
@@ -1463,6 +1479,9 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-ENV-006 | Synthetic labelling | P0 | ENV-04, ENV-09 |
 | REQ-ENV-007 | Phase A acceptance before integration | P0 | PRE-03, GOV-19, GOV-04, ENV-01, ENV-02, ENV-14, ENV-12, ENV-07 |
 | REQ-ENV-008 | Synthetic case service (mock-case) | P0 | ENV-08, ENV-17, ENV-23 |
+| REQ-ENV-009 | The Noema reference target | P1 | ENV-23 |
+| REQ-ENV-010 | The Tushe write mapping and the qualification smoke test | P1 | ENV-22 |
+| REQ-ENV-011 | FaultPlan v3 and the crash-point driver | P1 | ENV-21 |
 | REQ-VOI-001 | Voice compiles to the same canonical input | P0 | VOI-02, VOI-06, VOI-07, VOI-09, VOI-16, VOI-15 |
 | REQ-VOI-002 | Provider-neutral streaming speech | P0 | PRE-04, VOI-01, VOI-04, VOI-10, BEN-23 |
 | REQ-VOI-003 | Confidence propagation | P0 | VOI-03, AMB-04 |
@@ -1481,6 +1500,7 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-API-007 | Overlay and host result message | P1 | CON-07, API-01 |
 | REQ-API-008 | Inbound event inbox | P0 | ENV-10, ENV-13, OUT-04 |
 | REQ-API-006 | Signed outbound events | P0 | OUT-05 |
+| REQ-OPS-006 | Connector qualification and tier record | P1 | EXE-15 |
 | REQ-UI-001 | Customer overlay | P1 | UI-01, UI-04, VOI-15 |
 | REQ-UI-002 | Clarification and confirmation cards | P0 | UI-02 |
 | REQ-UI-003 | Evidence panel | P0 | UI-03, DEM-01 |
@@ -1515,6 +1535,9 @@ Every one of the PERD's 173 requirements (P0 142, P1 28, P2 3) is delivered by a
 | REQ-TST-008 | Crash-point matrix for Execution | P0 | TST-05 |
 | REQ-TST-009 | Chaos on every relevant merge | P0 | TST-06 |
 | REQ-TST-010 | Static-analysis gates | P1 | UND-12, PLT-09 |
+| REQ-TST-011 | Neutrality guards that test behaviour | P1 | PCK-07 |
+| REQ-TST-012 | Adversarial write families and the qualification kit | P0 | BEN-38 |
+| REQ-TST-013 | Claims are synthetic results | P1 | BEN-37 |
 | REQ-BEN-001 | Fully specified, versioned cases | P0 | BEN-01, BEN-02, BEN-04, BEN-06, BEN-07, BEN-08, BEN-09, BEN-10, REC-09, BEN-13, BEN-15, BEN-16, REL-03, BEN-34, BEN-33 |
 | REQ-BEN-002 | Runner and oracle client | P0 | BEN-03, BEN-05 |
 | REQ-BEN-003 | Held-out custody | P0 | GOV-03, BEN-28, BEN-11, BEN-19, BEN-26 |
