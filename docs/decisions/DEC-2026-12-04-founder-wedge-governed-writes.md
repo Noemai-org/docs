@@ -1,0 +1,122 @@
+# DEC-2026-12-04 · Governed writes on one industry-agnostic engine (D1; A846 to A858)
+
+| | |
+|---|---|
+| **Status** | **Interim.** The Founder approved plan revision 3 on 4 Dec 2026 (22:20 WAT), every §15.2 recommendation included; the Architect ruled A846 to A858 the same day; the Repo Steward commits them. It counts once a Founder who did not author this pull request approves, from a personal account, and merges it (A111, A638; AGENTS §2, item 3). Until it merges, the plan is Interim (A846). |
+| **Date** | 4 December 2026 |
+| **Owner** | The Founders (the decisions and the merge); Principal Architect (the rulings) |
+| **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A858 (§2); SoT v1.13, binding subset only (§3). |
+| **Supersedes** | **Amends** DEC-2026-10-12 (Tushe is the write substrate; the Noema reference target is the dated fallback), DEC-2026-11-03 (the dates of §2, item A847) and SoT §15.4 (a conformance capability may execute in the CI profile only). **Supersedes** A819's "after G1's critical PRs" for the N-package order only where A849 says so. Otherwise nothing; per ruling in §2. |
+| **Amends** | The SoT, by v1.13 (§3). It edits no other SoT section, no PERD or plan file, and no `AGENTS.md`: those follow in D2, D3 and D6 (plan §11.1). |
+| **Authority order applied** | SoT → decision records → PERD → plan |
+
+**Record fields (decisions README template).**
+
+- Status: Interim; counts on merge by a non-author Founder's personal approval (A111, A638)
+- Date: 4 December 2026
+- Owner: Founders; Principal Architect
+- Decides: the Founder's decisions of 4 Dec 2026; A846 to A858; SoT v1.13 (binding subset)
+- Decision: §1 to §3
+- Rationale and evidence: the Founder's approval of plan revision 3 (4 Dec 2026, 22:20 WAT) and the Architect's rulings of the same day, relayed to the Steward; the audit of `noema@b6242999` and `docs@4e56d69` the plan cites (16 findings, N1 to N16)
+- Affected requirement IDs / SoT sections: BD-03, BD-06, BD-08; §15.4; §34.1 to §34.3; §35.5; §38.3; §40.2, §40.3; US-10; §45 (INV-14 amended; INV-31 to INV-38 added); Appendix B and D; INV-01, INV-03, INV-05, INV-12, INV-17, INV-22, INV-25, INV-27; AGENT-08, AGENT-13, AGENT-15, AGENT-16
+- Migration notes: none by this record. It names the forward-only migrations the build tasks add (0049 effect slot to 0054 tenant pack set; plan §11.2); each is its own Tier 1 pull request.
+- Supersedes: see the Supersedes row above
+
+## 1. The Founder's decisions of 4 Dec 2026
+
+| # | Decision | Where it lands |
+|---|---|---|
+| Scope | Reverse a failed debit, refund an unmatched charge and place a containment hold; resend is on the roadmap | §34.1 to §34.3 |
+| Contact | Email and phone only (FD-1) | `acct.cap.update_contact_channel` |
+| Connectors | The adoption risk is fixed: native, declarative mapping or coded adapter; autonomy follows qualification (tiers A, B, C) | INV-34; plan §4.5, §4.6 |
+| Models | Domain understanding comes only from the loaded pack | INV-14 amended |
+| Start | Now, every day, holidays included; G1 passes Wed 9 Dec | §40.2 |
+| N16 | Two packs run in one tenant | task TRU-19 |
+| Approval | The evidence packet is delivered with the approval; strictly above the pack's approval threshold, a human payments approver who is never the requester (FD-4) | plan §4.7; INV-25 |
+| Substrate | Writes run on Tushe; the Noema reference target is the dated fallback (FD-6, FD-6a) | DEC-2026-10-12 amended |
+| `tel` | A conformance test in CI only, not a demo item (FD-8) | §15.4 |
+| FD-5, FD-18, FD-19 | Approved as synthetic starting points: per-principal and per-tenant caps, windows, step-up and cooling-off times, approval timing, and the residual-risk envelope. **They are Founder data in the pack (AGENT-16). This record states none of the values;** the Founder's approved plan carries them and PCK-08 loads them with owner and version. | pack data |
+| FD-6a, FD-7, FD-9 to FD-14, FD-17 | Approved as recommended (plan §15.2): the fallback trigger Sun 13 Dec 18:00; the dates; neutrality waves A and B; live pilot and replay after the POC; claims as synthetic results; the approval surface is an ops inspector card; real Mode 2 ingress stays on the roadmap; governance trimmed to a binding subset first; a second Tier 1 reader | §2 |
+
+## 2. The rulings (every one Interim)
+
+### A846. Plan approved
+
+The Founder approved plan revision 3 on 4 Dec 2026, including every §15.2 recommendation. The Steward opens D1 (this record plus SoT v1.13, binding subset). Until D1 merges, the plan is Interim.
+
+### A847. Every day
+
+Work runs every day, weekends and holidays included. G1 Wed 9 Dec; GW1 Sun 20 Dec; code freeze Sat 26 Dec 18:00; release run Sun 27; fixes only Mon 28 to Tue 29; demo Wed 30 Dec 14:00 WAT. Gates win over dates (SoT §40.2).
+
+### A848. Scope
+
+`fin.cap.reverse_failed_debit`, `fin.cap.refund_unmatched_charge`, `fin.cap.place_dispute_hold` and `acct.cap.update_contact_channel` (email and phone). `fin.cap.resend_failed_transfer` is PROHIBITED in the POC. `tel` is a CI conformance test only.
+
+### A849. G1 first
+
+Until G1 passes, no pull request refactors code that the G1 path already composes. Allowed before G1: additive contract versions; packages not yet composed (`evidence/portread`, built generic now); new modules; guards in report-only mode. The open G1 pull requests (noema#1159, #1149, #1145) land first.
+
+### A850. Neutrality
+
+INV-14 is amended to cover both services, the contracts and the migrations. Models understand a domain only through the loaded pack. Each N-package is one pull request with no behaviour change, with golden and benchmark equality evidence in the pull request; the one exception is the N13 prompt edit, which re-runs the understanding evaluation. Guards are report-only from Tue 8 Dec and blocking from Wed 23 Dec.
+
+### A851. Effect slot
+
+The key is exactly `UNIQUE (tenant_id, slot_key, slot_epoch)`. `capability_id` and `logical_key` are attributes, never part of the key. The property test (a reverse and a refund racing on one original give one row and one effect) is red first. SR reads the schema.
+
+### A852. Finality and exposure (INV-32)
+
+No compensating grant without finality declared `IRREVOCABLE`, or a residual-risk envelope with room on the exposure meter. The envelope is Founder data (FD-19, synthetic). Tushe's finality semantics stay `[UNCONFIRMED]` until confirmed. Elapsed time alone is never proof of finality.
+
+### A853. Connectors
+
+Three routes: native, declarative mapping, or coded adapter per system type. Tiers A, B and C per command come from the qualification record; autonomous write only in tier A (INV-34). `find_effect` returns `FOUND`, `ABSENT_AUTHORITATIVE` or `NOT_YET_KNOWN`; a retry or a slot release needs `ABSENT_AUTHORITATIVE` (INV-37). Verification uses the read credential only (INV-38).
+
+### A854. Approval
+
+Strictly above the pack's approval threshold gives CONFIRM by a human `ROLE:payments_approver`, never the requester, with the evidence packet of plan §4.7. The packet hash is inside the binding hash. FD-18 (Founder data): valid 15 minutes; approver STEP_UP within 5 minutes; any re-decision needs a new approval and a new packet.
+
+### A855. Tushe
+
+Delta v1.4 is sent to Tushe on Sat 5 Dec (D4, docs#273). **Execution never waits on Tushe.** The reference target is ready by Thu 10 Dec. FD-6a: if Tushe has not delivered and passed the smoke test by Sun 13 Dec 18:00, the writes run on the reference target and the demo says so. The Architect warns the Founder on Thu 10 and Sat 12 Dec; the Founder may bring an alternative by Sat 12 Dec 12:00 WAT.
+
+### A856. Second Tier 1 reader (FD-17)
+
+Until 30 Dec, EL gives the Tier 1 read for `contracts/`, `packs/`, `connectors/`, `tools/ci/` and `deploy/` pull requests EL did not author. SR keeps trust, execution, outcome, record, migrations, identity, keys and `.github`. The Codex rule is unchanged (A686, A738, A750). This replaces the reader named for those paths in A701 only until 30 Dec.
+
+### A857. Owners as in plan §11.3
+
+PLT-10 and UND-19 go to the role that authored UND-08 (noema#1150). The Steward records that role on the task row in D3. The Founder fills a vacancy if that role cannot take it.
+
+### A858. Money capabilities stay PROHIBITED in the registry until D1 merges
+
+Pack v2 and the capability code may be written and pushed on branches before then. Nothing that un-prohibits a money capability merges before D1.
+
+## 3. SoT v1.13: the binding subset
+
+| Section | Change |
+|---|---|
+| BD-03, BD-06, BD-08 | The proving ground adds the governed writes; the fintech and customer-account packs are populated and both deployables carry no domain; no new money moves, and the only monetary writes are bounded corrections of the enterprise's own effects |
+| §15.4 | One executable conformance capability (`tel.cap.recredit_bundle`), in the CI profile only, against the reference target |
+| §34.1 to §34.3 | The four governed writes; the prohibited list adds resend, a reversal of a success, release of a hold, beneficiary change and the credential and payout neighbours; the registry rows; the write credential |
+| §35.5 | `subject_ref` replaces `transaction_id` in the idempotency key; the derivation is byte-identical for a transaction (a key-vector test is part of EXE-17) |
+| §38.3 | Five new zero gates: more than one remedy per original; a compensating write without finality; an autonomous write below tier A; a retry or release without authoritative absence; a write response as evidence, a self-approval, or an approval that does not match its packet hash. The monetary-capability gates are re-worded to "prohibited capability" |
+| §40.2, §40.3 | The dates of A847; the generality criterion covers both packs in one tenant and the INV-14 checks |
+| US-10 | Rewritten: a resend, a reversal of a success or a second remedy is refused, with its own reason |
+| §45 | INV-14 amended; INV-31 to INV-38 added (INV-35 and INV-36 are worded from plan §4.1, K17 and K18) |
+| Appendix B, D | The invariant range is INV-01 to INV-38; the v1.13 row |
+
+**What v1.13 does not do.** It is the binding subset. The full sweep (GOV-37, D6, Mon 21 to Thu 24 Dec) follows. Until it lands, where an unswept section disagrees with a section named above, the sections named above govern; the Appendix D row says so.
+
+## 4. What the Steward did, and where the rulings are silent
+
+| Item | What was done |
+|---|---|
+| **Amounts** | No amount, cap, window or envelope value is written in this record, in the SoT or in the register. A822 bars money-threshold wording in the documents it covers; the Steward applied the same caution here. The values are Founder data in the pack (PCK-08). The Founder or the Architect may ask for them to be stated here. |
+| **INV-35, INV-36** | Plan §4.2 says "unchanged" for both, which refers to revision 2's text that is not in the repository. The Steward worded them from plan §4.1, K17 and K18, and flags them for the Architect's read. |
+| **Risk class of a governed write** | The SoT registry has no risk class above R3. The registry rows say "Governed write" with the archetype, and leave the consequence profile to the pack descriptor. Naming a new class is for the Architect. |
+| **SOT-C-38 to SOT-C-40** | Added to `conflicts-register.md` and resolved here (final when this record merges). |
+| **Not edited here** | PERD §54 and the invariants map (D2), plan, `tasks.csv`, `calendar.md`, `AGENTS.md` and the `noema` copy (D3), the threat model (D5), the rest of the SoT and PERD (D6). `docs/poc/tushe/` (D4, docs#273). |
+| **Stacking (A769)** | D2 and D3 stack on this pull request. |
+| **A858** | The registry in `noema` is untouched. PCK-08 merges only after this record. |
+| **Next free ruling** | **A859** |
