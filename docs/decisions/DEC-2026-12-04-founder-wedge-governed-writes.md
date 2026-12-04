@@ -35,7 +35,7 @@
 | Approval | The evidence packet is delivered with the approval; strictly above the pack's approval threshold, a human payments approver who is never the requester (FD-4) | plan §4.7; INV-25 |
 | Substrate | Writes run on Tushe; the Noema reference target is the dated fallback (FD-6, FD-6a) | DEC-2026-10-12 amended |
 | `tel` | A conformance test in CI only, not a demo item (FD-8) | §15.4 |
-| FD-5, FD-18, FD-19 | Approved as synthetic starting points: per-principal and per-tenant caps, windows, step-up and cooling-off times, approval timing, and the residual-risk envelope. **They are Founder data in the pack (AGENT-16). This record states none of the values;** the Founder's approved plan carries them and PCK-08 loads them with owner and version. | pack data |
+| FD-5, FD-18, FD-19 | Approved as synthetic starting points: per-principal and per-tenant caps, windows, step-up and cooling-off times, approval timing, and the residual-risk envelope. **They are Founder data in the pack (AGENT-16). This record states none of the values, except the two approval timings that A854 quotes from the Architect's ruling; PCK-08 loads them from the pack, and the pack, not this record, governs;** the Founder's approved plan carries them and PCK-08 loads them with owner and version. | pack data |
 | FD-6a, FD-7, FD-9 to FD-14, FD-17 | Approved as recommended (plan §15.2): the fallback trigger Sun 13 Dec 18:00; the dates; neutrality waves A and B; live pilot and replay after the POC; claims as synthetic results; the approval surface is an ops inspector card; real Mode 2 ingress stays on the roadmap; governance trimmed to a binding subset first; a second Tier 1 reader | §2 |
 
 ## 2. The rulings (every one Interim)
@@ -112,7 +112,7 @@ Pack v2 and the capability code may be written and pushed on branches before the
 
 | Item | What was done |
 |---|---|
-| **Amounts** | No amount, cap, window or envelope value is written in this record, in the SoT or in the register. A822 bars money-threshold wording in the documents it covers; the Steward applied the same caution here. The values are Founder data in the pack (PCK-08). The Founder or the Architect may ask for them to be stated here. |
+| **Amounts** | No amount, cap, window or envelope value is written in this record, in the SoT or in the register, except the two approval timings that A854 quotes from the Architect's ruling; PCK-08 loads them from the pack, and the pack, not this record, governs. A822 bars money-threshold wording in the documents it covers; the Steward applied the same caution here. The values are Founder data in the pack (PCK-08). The Founder or the Architect may ask for them to be stated here. |
 | **INV-35, INV-36** | Plan §4.2 says "unchanged" for both, which refers to revision 2's text that is not in the repository. The Steward worded them from plan §4.1, K17 and K18, and flags them for the Architect's read. |
 | **Risk class of a governed write** | The SoT registry has no risk class above R3. The registry rows say "Governed write" with the archetype, and leave the consequence profile to the pack descriptor. Naming a new class is for the Architect. |
 | **SOT-C-38 to SOT-C-40** | Added to `conflicts-register.md` and resolved here (final when this record merges). |
