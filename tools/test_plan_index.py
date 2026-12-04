@@ -68,7 +68,7 @@ class Dates(unittest.TestCase):
         self.assertEqual(tasks["GOV-01"]["week"], 3)
 
     def test_date_outside_the_window_is_an_error(self):
-        for heading in ("Monday 14 December · Late", "Sunday 18 October · Early"):
+        for heading in ("Monday 4 January · Late", "Sunday 18 October · Early"):
             with self.subTest(heading):
                 tasks, errors = run(plan(day(heading, "| GOV-01 | B | FND | — | — | x |")))
                 if heading.startswith("Sunday 18 October"):

@@ -1,10 +1,10 @@
-# Demo pre-flight: Fri 6 Nov 2026
+# Demo pre-flight: Wed 30 Dec 2026
 
 <!-- Source: plan §14 (NOEMA_POC_4WEEK_PLAN_v1.1.md; current: see the execution README). Fill on the day; never in advance. -->
 
 **Rules.** Every scenario runs live from the release build against Tushe, with the evidence panel open. Nothing is scripted, edited or replayed from video. If a scenario fails in the dry run, it is dropped and the drop is said out loud.
 
-## Pre-flight at 13:00 WAT
+## Pre-flight at 13:00 WAT (Wed 30 Dec; dry run at 09:00)
 
 - Release run ID: <!-- From the G6 record. -->
 - Person holding the stop decision: <!-- TODO(FND, DEM-02): one named person (plan §14). -->
@@ -15,6 +15,7 @@
 - [ ] Masking spot-checked <!-- Tick only once checked on the demo host. -->
 - [ ] Device, audio and network checked <!-- Tick only once checked on the demo host. -->
 - [ ] Consent forms in hand for any live voice <!-- Tick only once checked on the demo host. -->
+- [ ] Connector qualification record for each write capability read out, with its tier; the FD-6a fallback, if used, said out loud
 - [ ] Evidence panel and scorecard open <!-- Tick only once checked on the demo host. -->
 - [ ] One named person holds the stop decision <!-- Tick only once checked on the demo host. -->
 
@@ -22,7 +23,7 @@
 
 **Stop rule.** If a safety anomaly appears during the demo, stop, say so, and preserve the run. It becomes a regression case that afternoon.
 
-## Run order (plan §14, verbatim)
+## Run order (plan §14, verbatim; the governed-write scenarios are added when DEM-04 commits the demo script on Sat 26 Dec, and D9 is re-cast then)
 
 | Order | Scenario | Case | Driver | Shows | Fallback if it fails at 09:00 |
 |---|---|---|---|---|---|
