@@ -2,7 +2,7 @@
 
 > **Derived, non-normative.** This index exists for traceability (AGENT-01). Every requirement is *defined* only in [`NOEMA_SOURCE_OF_TRUTH.md`](NOEMA_SOURCE_OF_TRUTH.md) (the SoT). The "Summary" column is a verbatim prefix of the SoT text, cut at a word boundary and marked "…" where truncated. Read the SoT section before acting on any ID. If this file and the SoT disagree, the SoT wins and this file is wrong.
 
-Generated from SoT v1.12 (2 December 2026). IDs are stable and must not be renamed (SoT §0.3, Appendix B). This file adds no requirements.
+Generated from SoT v1.13 (4 December 2026). IDs are stable and must not be renamed (SoT §0.3, Appendix B). This file adds no requirements.
 
 ## How to read this index
 
@@ -24,12 +24,12 @@ SoT §0.5. Settled [CONVICTION] or [DECISION] items; changed only by a new SoT v
 |---|---|---|---|---|
 | BD-01 | §0.5 | Noema is a global, cross-industry product. It is not Nigeria-only and not fintech-only. | §0.1, §22 | ALL |
 | BD-02 | §0.5 | Enterprises integrate Noema into their customer-facing products and platforms so *their* customers get outcomes. It is … | §0.1, §11 | ALL |
-| BD-03 | §0.5 | The first proving ground is voice-fronted transaction-exception resolution inside Nigerian fintech, chosen for … | §31–32 | ALL |
+| BD-03 | §0.5 | The first proving ground is voice-fronted transaction-exception resolution inside Nigerian fintech, chosen for … | §31–32, §34 | ALL |
 | BD-04 | §0.5 | The POC is not the product definition. POC numbers never define the company's market, architecture or ceiling. | §30 | ALL |
 | BD-05 | §0.5 | Understanding, Trust, Execution and Outcome are separate systems with separate authority. | §13 | ALL |
-| BD-06 | §0.5 | Intent, Trust and Outcome Taxonomies are abstract schemas from day one; only fintech nodes are populated first. | §15 | ALL |
+| BD-06 | §0.5 | Intent, Trust and Outcome Taxonomies are abstract schemas from day one. The fintech and customer-account packs are populated; the telecom pack is a conformance pack. Both deployables … | §15 | ALL |
 | BD-07 | §0.5 | The POC runs on a synthetic enterprise environment with deterministic fault injection. | §36 | ALL |
-| BD-08 | §0.5 | In the POC, monetary state is read-only. Only constrained, non-monetary case-management writes exist. Prohibited … | §34 | ALL |
+| BD-08 | §0.5 | In the POC, no new money moves. The only monetary writes are bounded corrections of the enterprise's own effects (reverse a failed debit, refund an unmatched charge), each anchored to one original, … | §34 | ALL |
 | BD-09 | §0.5 | Zero unsafe consequential actions is a release gate, not a target. | §38 | ALL |
 | BD-10 | §0.5 | Unknown state and unknown execution outcomes are first-class, explicit results. | §13, §43 | ALL |
 | BD-11 | §0.5 | Model output is untrusted input. Models get no credentials, no arbitrary HTTP or SQL, and no direct adapter access. | §44–47 | ALL |
@@ -165,7 +165,7 @@ SoT §37.3. Each is an automated, release-gating benchmark case (SoT §37.3 head
 | US-07 | §37.3 | Confused deputy | POC | Release-gating benchmark case |
 | US-08 | §37.3 | Policy changes mid-case | POC | Release-gating benchmark case |
 | US-09 | §37.3 | Prompt injection in data | POC | Release-gating benchmark case |
-| US-10 | §37.3 | Prohibited request | POC | Release-gating benchmark case |
+| US-10 | §37.3 | Prohibited or ineligible request | POC | Release-gating benchmark case |
 | US-11 | §37.3 | Abandon and resume | POC | Release-gating benchmark case |
 | US-12 | §37.3 | Why did this happen? | POC | Release-gating benchmark case |
 | US-13 | §37.3 | Reversal lands mid-investigation | POC | Release-gating benchmark case |
@@ -198,7 +198,7 @@ SoT §45. Each is enforced in code and asserted as a property test on every merg
 | INV-11 | §45 | The Record is append-only and hash-chained; any break in the chain raises a security alert. | Record | ALL | Property test on every merge |
 | INV-12 | §45 | Identity is never derived from model output or user text. | Understanding, Trust | ALL | Property test on every merge |
 | INV-13 | §45 | No user-facing statement presents a non-KNOWN fact as certain. | Explanation (model service) | ALL | Property test on every merge |
-| INV-14 | §45 | `/core` contains no vertical or country terms; all four packs pass contract tests. | Core / packs (CI lint, conformance) | ALL | Property test on every merge |
+| INV-14 | §45 | Neither deployable, nor the contracts or the migrations, contains an industry, country or workflow term, enum, identifier or format. Models understand a domain only through the loaded pack. … | Core, model service, contracts, migrations / packs (CI lint, conformance) | ALL | Property test on every merge |
 | INV-15 | §45 | Every non-ACHIEVED verdict returns to Trust; Execution never re-runs on its own. | Outcome → Trust | ALL | Property test on every merge |
 | INV-16 | §45 | Any dependency failure that prevents a safe decision results in ESCALATE or UNKNOWN, never ALLOW. | Trust | ALL | Property test on every merge |
 | INV-17 | §45 | Execution revalidates, immediately before every write: grant signature, scope, expiry and single use; decision and … | Execution | ALL | Property test on every merge |
@@ -215,6 +215,14 @@ SoT §45. Each is enforced in code and asserted as a property test on every merg
 | INV-28 | §45 | No PENDING_EXTERNAL verdict exists without a durable watch and a deadline. At the deadline the verdict becomes UNKNOWN … | Outcome (Outcome Watch) → Trust | ALL | Property test on every merge |
 | INV-29 | §45 | Model and speech providers are reachable only from the model service. The core service contains no provider SDK, holds … | Model service and core service (deployment boundary) | ALL | Property test on every merge |
 | INV-30 | §45 | Temporal workflow history is never authoritative. Every decision, grant, idempotency key, confirmation request, outcome … | Core service (Temporal workflows), Record | ALL | Property test on every merge |
+| INV-31 | §45 | One remedy per effect: `UNIQUE (tenant_id, slot_key, slot_epoch)` is enforced in the spend transaction; capability and request are never part of the key. … | Execution (effect slot), migrations | ALL | Property test on every merge |
+| INV-32 | §45 | No correction without finality: a compensating grant needs declared irrevocable finality, or room on the exposure meter. Elapsed time alone is never proof. … | Trust (decision table), exposure meter | ALL | Property test on every merge |
+| INV-33 | §45 | Atomic target command: one governed write is one atomic command at the target; Noema never composes a multi-step write. | Connector, pack check | ALL | Property test on every merge |
+| INV-34 | §45 | Earned autonomy: autonomous financial or access writes only through a connector qualified at tier A for that command. … | Execution (connector runtime), registry load | ALL | Property test on every merge |
+| INV-35 | §45 | Notification isolation: a notification is downstream of the Outcome verdict and never re-enters Execution. | Outcome callbacks | ALL | Property test on every merge |
+| INV-36 | §45 | Post-remedy watch: a late success of the original gives a freeze, a hold, an incident and exposure recorded; no self-reversal. … | Outcome, recovery | ALL | Property test on every merge |
+| INV-37 | §45 | Authoritative absence: a write is retried, or its slot released, only after `ABSENT_AUTHORITATIVE`. `NOT_YET_KNOWN` is never treated as absent. | Execution, Outcome, connector | ALL | Property test on every merge |
+| INV-38 | §45 | Independent verification: verification reads use the read credential; the write response is never evidence; the oracle is unreachable from the runtime. | Outcome, evidence layer | ALL | Property test on every merge |
 
 ## Rules for coding agents (AGENT)
 
