@@ -7,7 +7,7 @@
 | **Owner** | The Founders (the decisions and the merge); Principal Architect (the rulings) |
 | **Decides** | The Founder's decisions of 4 Dec 2026 (§1); rulings A846 to A860 (§2); SoT v1.13, binding subset only (§3). |
 | **Supersedes** | **Amends** DEC-2026-10-12 (Tushe is the write substrate; the Noema reference target is the dated fallback), DEC-2026-11-03 (the dates of §2, item A847) and SoT §15.4 (a conformance capability may execute in the CI profile only). **Supersedes** A819's "after G1's critical PRs" for the N-package order only where A849 says so. Otherwise nothing; per ruling in §2. |
-| **Amends** | The SoT, by v1.13 (§3). It edits no other SoT section, no PERD or plan file, and no `AGENTS.md`: those follow in D2, D3 and D6 (plan §11.1). |
+| **Amends** | The SoT, by v1.13 (§3) and by v1.14 (§40.2 dates only, A860). It edits no other SoT section, no PERD or plan file, and no `AGENTS.md`: those follow in D2, D3 and D6 (plan §11.1). |
 | **Authority order applied** | SoT → decision records → PERD → plan |
 
 **Record fields (decisions README template).**
@@ -15,7 +15,7 @@
 - Status: Interim; counts on merge by a non-author Founder's personal approval (A111, A638)
 - Date: 4 December 2026
 - Owner: Founders; Principal Architect
-- Decides: the Founder's decisions of 4 Dec 2026; A846 to A860; SoT v1.13 (binding subset)
+- Decides: the Founder's decisions of 4 Dec 2026; A846 to A860; SoT v1.13 (binding subset), v1.14 (dates, A860)
 - Decision: §1 to §3
 - Rationale and evidence: the Founder's approval of plan revision 3 (4 Dec 2026, 22:20 WAT) and the Architect's rulings of the same day, relayed to the Steward; the audit of `noema@b6242999` and `docs@4e56d69` the plan cites (16 findings, N1 to N16)
 - Affected requirement IDs / SoT sections: BD-03, BD-06, BD-08; §15.4; §34.1 to §34.3; §35.5; §38.3; §40.2, §40.3; US-10; §45 (INV-14 amended; INV-31 to INV-38 added); Appendix B and D; INV-01, INV-03, INV-05, INV-12, INV-17, INV-22, INV-25, INV-27; AGENT-08, AGENT-13, AGENT-15, AGENT-16
@@ -156,5 +156,5 @@ Effect on earlier text: the dates of A847 (GW1 Sun 20 Dec, freeze Sat 26 Dec, re
 | **Stacking (A769)** | D2 and D3 stack on this pull request. |
 | **A858** | The registry in `noema` is untouched. PCK-08 merges only after this record. |
 | **A859** | Committed as an amendment, because D1 (docs#274) had merged before the order arrived. No SoT, PERD or plan text changes; the plan's dates are read as deadlines. The Steward's own start rule (AGENTS §3, item 3, "every task in its Needs column is Done") is a merge condition for a stacked branch and not a start condition, until the Architect says otherwise; AGENTS.md is not edited here. |
-| **A860** | Committed beside A859. Dates in the SoT (§40.2, §40.3, Appendix D v1.13 row), plan v1.35, `tasks.csv`, `calendar.md`, the Tushe README and the SoT-derived registers still carry the A847 dates until a SoT v1.14 (the Founders') and plan v1.36 (D3a) follow; SOT-C-41 lists them. Until then this record governs (AGENTS §2, items 2 and 3). The Tushe delta v1.4 request date is corrected to Wed 9 Dec here, before the Founder sends it. |
+| **A860** | Committed beside A859. SoT v1.14 changes §40.2 to the A860 dates in this same pull request (Codex P1, AGENT-29). Plan v1.35, `tasks.csv`, `calendar.md` and the Tushe README still carry the A847 dates until plan v1.36 follows; SOT-C-41 lists them. Until then this record governs (AGENTS §2, items 2 and 3). The Tushe delta v1.4 request date is corrected to Wed 9 Dec here, before the Founder sends it. |
 | **Next free ruling** | **A861** |
