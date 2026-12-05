@@ -88,7 +88,7 @@ PRE_MONDAY_DATE = datetime.date(2026, 10, 11)
 # week 0: the pre-Monday tasks and the work delivered before the re-baseline.
 WEEK0_LAST_DAY = datetime.date(2026, 10, 18)
 # Weeks run Monday to Sunday, because work days are Monday to Saturday (founder's standing orders, 3 Nov 2026).
-# Weeks 1 to 4 are the original four weeks; weeks 5 to 8 carry the schedule to 13 Dec 2026; weeks 9 to 11 carry it to the demo on Wed 30 Dec 2026 (plan v1.35).
+# Weeks 1 to 4 are the original four weeks; weeks 5 to 8 carry the schedule to 13 Dec 2026; weeks 9 to 11 carry it to Wed 30 Dec 2026 (plan v1.35); plan v1.36 puts the demo on Tue 15 Dec 2026 and leaves the range unchanged.
 WEEKS = [  # (first day, last day, week number)
     (datetime.date(2026, 10, 19), datetime.date(2026, 10, 25), 1),
     (datetime.date(2026, 10, 26), datetime.date(2026, 11, 1), 2),

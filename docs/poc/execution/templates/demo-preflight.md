@@ -1,10 +1,10 @@
-# Demo pre-flight: Wed 30 Dec 2026
+# Demo pre-flight: Tue 15 Dec 2026
 
 <!-- Source: plan §14 (NOEMA_POC_4WEEK_PLAN_v1.1.md; current: see the execution README). Fill on the day; never in advance. -->
 
 **Rules.** Every scenario runs live from the release build against Tushe, with the evidence panel open. Nothing is scripted, edited or replayed from video. If a scenario fails in the dry run, it is dropped and the drop is said out loud.
 
-## Pre-flight at 13:00 WAT (Wed 30 Dec; dry run at 09:00)
+## Pre-flight at 13:00 WAT (Tue 15 Dec; dry run at 09:00)
 
 - Release run ID: <!-- From the G6 record. -->
 - Person holding the stop decision: <!-- TODO(FND, DEM-02): one named person (plan §14). -->

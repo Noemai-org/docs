@@ -42,29 +42,25 @@ Every fixed event in [the plan](NOEMA_POC_4WEEK_PLAN_v1.8.md), re-baselined by [
 | Fri 13 Nov | all day | End of the sandbox no-change window we ask Tushe for (R5 as sent ends Fri 6 Nov; extension requested, DEC-2026-10-16 E3) | §18 |
 | Sun 15 Nov | — | The window closes | §1 |
 
-## Re-baseline of 4 December 2026 (plan v1.35)
+## Re-baseline of 4 December 2026 and ruling A860 (plan v1.36)
 
-The governed-writes re-baseline ([`CR-2026-12-04-governed-writes-rebaseline`](change-requests/CR-2026-12-04-governed-writes-rebaseline.md)) moves the demo to Wed 30 Dec 2026. These rows replace the November events above that fell after Wed 9 Dec. Times are WAT. Gates outrank dates (SoT §40.2).
+Ruling A860 ([`DEC-2026-12-04-founder-wedge-governed-writes`](../../decisions/DEC-2026-12-04-founder-wedge-governed-writes.md), §2; change request [`CR-2026-12-05-a860-demo-15-dec`](change-requests/CR-2026-12-05-a860-demo-15-dec.md)) moves the demo to Tue 15 Dec 2026 at 14:00 WAT. These rows replace the November rows above for every date after 4 Dec. Every task starts now (A859); the dates are deadlines.
 
 | Day | Time (WAT) | Event | Plan section |
 |---|---|---|---|
-| Sat 5 Dec | all day | D1 opened; the Founder sends the Tushe delta v1.4 | §11 |
-| Sun 6 Dec | all day | D1 merged; D2, D3 and D5 opened, stacked | §11 |
-| Mon 7 Dec | all day | D2, D3 and D5 merged | §11 |
-| Tue 8 Dec | all day | Neutrality guards in report-only mode (PCK-07) | §11 |
-| Wed 9 Dec | all day | **G1** composition (US-01, US-06 at `/readyz` 200) | §3, §11 |
-| Thu 10 Dec | all day | Reference target ready (ENV-23); the Architect warns the Founder on Tushe delivery | §11 |
-| Sat 12 Dec | all day | Tushe delivers its write endpoints and API description | §11, §18 |
-| Sun 13 Dec | 18:00 | Tushe adapter qualification smoke test; **FD-6a trigger** | §11 |
-| Sun 20 Dec | all day | **GW1** write-path checkpoint | §11 |
-| Tue 22 Dec | 16:00 | **G4** Comparison and **G5** Voice reviews (GOV-13) | §3, §11 |
-| Wed 23 Dec | all day | Neutrality guards become blocking | §11 |
-| Fri 25 Dec | all day | Soak dry run (BEN-36) | §11 |
-| Sat 26 Dec | 18:00 | **Code freeze**: release candidate tagged (REL-01) | §3, §11 |
-| Sun 27 Dec | all day | **G6** release run, evidence bundle, soak at N ≥ 3,000 | §11 |
-| Mon 28 to Tue 29 Dec | all day | Fixes only (plan §11 rules) | §11 |
-| Tue 29 Dec | 18:00 | Release re-run done; **G6** review (GOV-16) | §3, §11 |
-| Wed 30 Dec | 09:00 | **G7** dry run (DEM-02) | §3.1, §11 |
-| Wed 30 Dec | 13:00 | Demo pre-flight | §14 |
-| Wed 30 Dec | 14:00 | Demo (DEM-03), from the benchmarked engine only | §3, §11, §14 |
-| Wed 30 Dec | 16:00 | POC-done review (GOV-17) | §11 |
+| Sat 5 Dec | all day | D1 to D5 delivered; the Founder sends the Tushe delta v1.4; contracts, connector contract, approval packet, reference target, guards in report-only mode | §11 |
+| Sun 6 Dec | all day | Pull requests that merge after G1 are READY | §11 |
+| Mon 7 Dec | all day | **G1** composition (US-01, US-06 at `/readyz` 200); the post-G1 pull requests merge | §3, §11 |
+| Tue 8 Dec | all day | Neutrality guards become blocking (PCK-07) | §11 |
+| Wed 9 Dec | 12:00 | The Founder's Tushe decision (alternative to Tushe) is due | §11, §18 |
+| Wed 9 Dec | 18:00 | **GW1** write-path checkpoint; Tushe delivery requested by today | §3, §11 |
+| Thu 10 Dec | 18:00 | Tushe adapter qualification smoke test; **FD-6a trigger** | §11 |
+| Thu 10 Dec | 16:00 | **G4** Comparison and **G5** Voice reviews (GOV-13); soak dry run | §3, §11 |
+| Thu 10 Dec | 23:59 | **Code freeze**: release candidate tagged (REL-01) | §3, §11 |
+| Fri 11 Dec | all day | Soak release run, N ≥ 3,000 (BEN-36); the full sweep (GOV-37) | §11 |
+| Sat 12 Dec | all day | Release evidence, clean-room reproduction, demo dry run 1 | §11 |
+| Sun 13 Dec | 18:00 | **G6** review (GOV-16); demo rehearsal on the benchmarked engine (DEM-04) | §3, §11 |
+| Tue 15 Dec | 09:00 | **G7** dry run (DEM-02) | §3.1, §11 |
+| Tue 15 Dec | 13:00 | Demo pre-flight | §14 |
+| Tue 15 Dec | 14:00 | Demo (DEM-03), from the benchmarked engine only | §3, §11, §14 |
+| Tue 15 Dec | 16:00 | POC-done review (GOV-17) | §11 |
